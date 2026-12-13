@@ -4,7 +4,7 @@
 
 在线演示：[博客首页](https://leelokhan.github.io/meizizi-blog/) · [内容编辑器](https://leelokhan.github.io/meizizi-blog/editor/)
 
-示例站：[博客首页](http://jiaguwensi.ct8.pl/) · [内容编辑器](http://jiaguwensi.ct8.pl/editor/)
+示例站：[博客首页](https://leelokhan.helioho.st/) · [内容编辑器](https://leelokhan.helioho.st/editor/)
 
 ![博客首页](docs/screenshots/homepage.jpg)
 
