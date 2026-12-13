@@ -7,7 +7,7 @@
     <title>美滋滋的个人博客</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
+    <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
     <style>
       :root{
         --ink:#0c0e14;
@@ -52,31 +52,28 @@
           radial-gradient(900px 500px at -10% 30%, rgba(143,216,199,.08), transparent 60%);
       }
 
-      /* ---------- 开场动画 ---------- */
-      .intro{
-        position:fixed; inset:0; z-index:200; display:flex; flex-direction:column;
-        align-items:center; justify-content:center; gap:18px; text-align:center;
-        background:radial-gradient(900px 600px at 50% 42%, #1a1424 0%, #0a0b11 68%);
-        transition:opacity .8s ease, visibility .8s;
-        padding:24px;
-      }
-      .intro.done{ opacity:0; visibility:hidden; pointer-events:none; }
-      .intro-name{
-        font-family:var(--serif); font-weight:900; margin:0;
-        font-size:clamp(38px, 9vw, 84px); letter-spacing:.06em; line-height:1.2;
-      }
-      .intro-name .ch{
-        display:inline-block; opacity:0; transform:translateY(46px) scale(.6) rotate(-6deg);
-        animation:chIn .9s cubic-bezier(.2,1.4,.3,1) forwards;
-        text-shadow:0 0 26px rgba(255,143,171,.0);
-      }
-      @keyframes chIn{
-        55%{ opacity:1; transform:translateY(-8px) scale(1.12) rotate(2deg); text-shadow:0 0 34px rgba(255,143,171,.85), 0 0 70px rgba(240,189,118,.45); }
-        100%{ opacity:1; transform:translateY(0) scale(1) rotate(0); text-shadow:0 0 18px rgba(255,143,171,.45); }
-      }
-      .intro-sub{ color:var(--muted); font-size:15px; letter-spacing:.35em; margin:0; opacity:0; animation:fadeUp 1s ease 1s forwards; }
-      .intro-hint{ color:var(--faint); font-size:12px; margin:6px 0 0; opacity:0; animation:fadeUp 1s ease 1.6s forwards; }
-      @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
+      /* ---------- 美滋滋 · 字符肖像开场 ---------- */
+      #mzIntro{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#020306;color:#eee;overflow:hidden;cursor:pointer;user-select:none;touch-action:manipulation;outline:none;transition:opacity .48s ease}
+      #mzIntro[open]{display:grid;place-items:center}
+      #mzIntro::backdrop{background:transparent}
+      html:has(#mzIntro[open]){overflow:hidden}
+      #mzIntro.exit{opacity:0}
+      #mzIntro .mz-stage{width:min(106vw,111vh,1290px);position:relative;display:grid;justify-items:center;animation:mz-in .54s ease-out both}
+      #mzIntro .mz-stage canvas{width:100%;height:auto;display:block;mask-image:linear-gradient(transparent,#000 4%);-webkit-mask-image:linear-gradient(transparent,#000 4%)}
+      #mzIntro .mz-caption{margin-top:-3.5%;display:flex;align-items:center;gap:.55em;font:500 clamp(16px,2.2vh,23px)/1.5 Consolas,monospace;letter-spacing:.12em;color:#faebe6;white-space:nowrap}
+      #mzIntro .mz-caption b{font-weight:400;color:#ed715f;letter-spacing:0}
+      #mzIntro .mz-caption span{letter-spacing:.25em;padding-left:.25em;font-family:'Microsoft YaHei',sans-serif}
+      #mzIntro .mz-skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:clamp(20px,3.5vw,52px);border:none;padding:0;color:#a49d9b;background:none;font:12px/1.5 Consolas,'Microsoft YaHei',monospace;letter-spacing:.12em}
+      #mzIntro .mz-skip::before{content:'// ';color:#d46a5b}
+      #mzIntro .mz-skip:hover{color:white}
+      #mzIntro .mz-skip:focus-visible{outline:1px solid #ef8376;outline-offset:4px}
+      @keyframes mz-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+      @media(max-aspect-ratio:4/5){#mzIntro .mz-stage{width:118vw;justify-self:center}#mzIntro{grid-template-columns:100%}#mzIntro .mz-caption{margin-top:1%}}
+      @media(max-height:480px){#mzIntro .mz-skip{bottom:6px}}
+      #mzIntro .mz-flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+      #mzIntro .mz-stage{grid-template-columns:100%;pointer-events:none}
+      #mzIntro .mz-caption{position:relative;text-shadow:0 0 18px #d3545a63}
+      @media(max-aspect-ratio:4/5){#mzIntro .mz-stage{width:min(118vw,107vh)}}
 
       /* ---------- 顶部导航 ---------- */
       .nav{
@@ -466,12 +463,452 @@
     <video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto"></video>
     <div class="bg-shade"></div>
 
-    <!-- 开场：站点名称逐字浮现 -->
-    <div class="intro" id="intro" role="button" aria-label="点击跳过开场动画" tabindex="0">
-      <h1 class="intro-name" id="introName"></h1>
-      <p class="intro-sub">画 画 · 写 字 · 听 歌 的 小 窝</p>
-      <p class="intro-hint">点击任意处跳过</p>
-    </div>
+
+    <!-- 黑底字符肖像。仅绘制等宽字符，眨眼时只更新眼部区域。 -->
+    <dialog id="mzIntro" aria-label="美滋滋的个人博客开场">
+      <canvas class="mz-flow" aria-hidden="true"></canvas>
+      <div class="mz-stage" aria-hidden="true">
+        <canvas width="2232" height="1720"></canvas>
+        <div class="mz-caption"><b>&lt;</b><span>美滋滋</span><b>/&gt;</b></div>
+      </div>
+      <button type="button" class="mz-skip" aria-label="跳过动画，进入博客">跳过</button>
+    </dialog>
+    <script>
+    (() => {
+      const intro = document.getElementById('mzIntro');
+      if (!intro.showModal || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
+      const canvas = intro.querySelector('.mz-stage canvas'), ctx = canvas.getContext('2d');
+      let raf, endTimer, leaving = false;
+      function finish() {
+        clearTimeout(endTimer);
+        window.removeEventListener("resize", layoutFlow);
+        cancelAnimationFrame(raf);
+        window.removeEventListener('keydown', key, true);
+        if (intro.open) intro.close();
+        intro.remove();
+      }
+      function leave(skip) {
+        if (leaving) return;
+        leaving = true;
+        cancelAnimationFrame(raf);
+        clearTimeout(endTimer);
+        window.removeEventListener("resize", layoutFlow);
+        if (skip) intro.style.transitionDuration = '150ms';
+        intro.classList.add('exit');
+        endTimer = setTimeout(finish, skip ? 165 : 500);
+      }
+      function key(e) {
+        if (['Escape','Enter',' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); leave(true); }
+      }
+      if (!ctx) { finish(); return; }
+      intro.addEventListener('click', () => leave(true));
+      intro.addEventListener('cancel', e => { e.preventDefault(); leave(true); });
+      window.addEventListener('keydown', key, true);
+      endTimer = setTimeout(finish, 4200);
+      intro.showModal();
+      // 仅按字符行绘制。颜色索引与文字逐列对应，面部字距是衣服的 1/2。
+      const palette = ["#25131e", "#5a222e", "#932330", "#c3353e", "#ed4e50", "#ff7866", "#ffa892", "#ffccad", "#ffe0c8", "#fff3e1", "#ffffff", "#ffba5c", "#ffed90", "#ffe380", "#ed8691", "#bc656b", "#85515e", "#543848", "#47394b", "#827088", "#b09baa", "#dfc8cd", "#ffebee", "#fff7fa", "#faaba3", "#671925", "#ea3f3c", "#f25c52", "#f08072", "#3d101b", "#92e7ff", "#fff8c5"];
+      const layers = [
+  {
+    "x": 144,
+    "y": 0,
+    "dx": 6,
+    "dy": 10,
+    "rows": [
+      "                                                                         8){B+={DFf1C8\u003cet*o0A0>>0F\u003ccE$%10>}0{#(c",
+      "                                                                       :}x#B7hEExD>}0FE#{ax;0}00E100consxA10}0B\u003c}-",
+      "                                                                      F>$;{B(D\u003c8o{x>>E{}fBr(837c0B;#\u003c18#B807#7rende-",
+      "                                                                    ;;10tuDx}A8>:DxFDFFFF}xx087A}}~7+=x;8}A83let3=0\u003c/",
+      "                                                                   +c$B)3${#d}\u003cEDB}x0**A0xileD$$\u003c~DC1Co+7${0E10>#FF>t\u003c*",
+      "                                                                  =br*3>;0%0C>$10#8=stF#030\u003c{\u003c{tu3n{AgbB0x}7F$F8}x3f\u003c%\u003c8",
+      "                                                                 :1$\u003c11E8*>i1$(x3#{\u003cC${$8F1>0100FcBCE7x=x00\u003c8ret#1n1r1bA0",
+      "                                                                :$=0/1\u003c1$EEcBD{{rEndC#8#E}\u003c0D#>wCiBe(8>D)xr>DkE110D11A0co",
+      "                                                              .D+0o0e1c=0Cc\u003cD2C;c+>E0x80Ber(cA8\u003c01/}CB=BC(\u003c{B#x7{}>EA{3>#+",
+      "                                                             -7;*x\u003c\u003cA*{Dgb:Dx8}FFE}$1iC8E$+{BD1\u003c1;}\u003co7>xA3$0\u003cB8$1{0;8\u003c87\u003cF~",
+      "                                                             ;0>70E3x>AoDD7{DAxE3$C0>\u003crF{}g>000>\u003c\u003cFA7\u003c8/fBi\u003c8){$A=7;}B/>(le:",
+      "                                                             -io1)#x{\u003c1\u003c$EAro\u003cBAc{0;7\u003c1$70A{+){r3BAe0AcEC{013FC#\u003clD(7\u003c7x3*ea",
+      "                                                             /ofx%B}e=8\u003c0;c\u003c18C;c\u003cA}0{xnder(c>F0>CCBw>>8e(x0E7bDC#>BF\u003cxx11*x",
+      "                                                            8//}~#1B}ox$(7B31\u003c=Ac\u003c#27Cc+$0A>eFx0$(>)x{01%0w#\u003c3\u003c(x}{)bCAA1;81:",
+      "                                                            xx*>F\u003c{{>ifD{\u003cA1{1B{\u003c;}1\u003c${C/*c$E;{\u003c178;$++){render1A3B\u003c71/>w>\u003c*e",
+      "                                                           -{~+=~;x783({eCcxD;c11BF;c+D){08#d{r(cD7F01/x}B>}$A$>E)$F3a8>01}*/1",
+      "                                                           :b%ea07%17E1F70co70$A=}A1>;8e/uA>xAg1A03FF>FFF}#D>DiF3xB>#=CC}fA7(/",
+      "                                                       .,-*r=/)}\u003c#~/\u003cw>i1%(}{0>Bx}3BA0107=10A8>}sxxB$xF77/e3#rE8r>}+08xEFF*>1.x{--",
+      "                                                     .+{1::F:{==                                                            /,+-b1e.",
+      "                                                   +:,;n{t:=7}1/                                                            xde:-:~}\u003c",
+      "                                                  ,:x3}+0780Exdo                                                            {0.F-:-.f/",
+      "                                                 *.-{7Fea00010\u003c1                                                            ;c\u003c;2-;-++:",
+      "                                                 -l>Bx>A)7r7ak;%                                                            +3=,:,\u003c1:8>c",
+      "                                                ,no#g1>ExFBFFFF}                                                            0)x7-==;0:D+",
+      "                                                (l03cB0%cx1>A8cB                                                            +rE::-:.:--\u003c:",
+      "                                               0-,-}7EB/tx=7xF7+                                                            .er:-):\u003c:+,ox",
+      "                                              b=.x:F+0F0+~C#(i\u003co                                                            .11*:-1.---.\u003c.",
+      "                                              *.::.-A{0}x1c++){{                                                            ::-*;;F.:,::f(",
+      "                                             -+c,.-=::-.*\u003cxB$>u{                                                            ,x\u003c.*/+,--.-(x7",
+      "                                             :>+.:+:.:-:-\u003c,*,k\u003cC                                                            :c::*.::.-;,-%){",
+      "                                            :::,nstx-::,7;,et101                                                            +:.-.>=:,*;-:.0)",
+      "                                            -+=.,+-.,.,-./-*;c%1                                                            -*;:,-:-:::-,.F>-",
+      "                                           :(c.::+;;.=.,,;(0>=+b                                                            =o=(le,==,-=.-,o;",
+      "                                         ;-r:;;,-.-:,:-0c:nstx:-                                                            .-.:*..(-*}.--.,{h",
+      "                                        :.-F*};i:,::8,-,+-7;{,.,                                                            :-*+-:+.;,*+:+r:.1B:",
+      "                                      :+:.*.-:;:.--.,*:;-$o,(,-:                                                            --:::=;.t-r,*,+.-.}F\u003c.",
+      "                                    ::-,,::::1:-:.*:*.+.B==.-:k*                                                            e::-.:.,,:,*-,,,+-:ndA0.",
+      "                                  :;:,::.,--,==.::.::+=>}::..;:-                                                            %70x..;,e:ur,,.g*,-.:-=F\u003c,",
+      "                                ,-*::r.b.:,,:,.,-}:-=1i:,-:.;:1o                                                            .-1o.,+,-,x::.r.t*rn{r.,:A7,",
+      "                              :.-.:.,.,,7--+.-+-{+:,},.-.-:*:~%\u003c                                                            .*,:,.-.;0*;:*-:n--+-::--;={%:",
+      "                           *r--7,--:*--*-;--:,.--.-o-*;+.:*::0EF                                                            :.,::.-:;-:{,=.-*xF-,,F=-;i1(}\u003c:",
+      "                          ;;:re8d0r(-*---::+:::l.-%+,-.,::.;%x>0                                                            0-.;::*...:.:.+:-:-,:,,.0}F>DhEl*",
+      "                        .-=o00E$0=%-.:.*:t-.-::7-0e-.=:=-g~:071FF:{:*=./0i\u003c8){~/=x+}fox($eC>=D;c1F38\u003c7C:7{-}.=e7(c\u003c}+.=+}/\u003cxE0F:.0:.r:-=;;1-,-1-.-.n/>xF8xF1;r:",
+      "                       or.\u003ce$E=Fo\u003cx\u003c-.,.-;;.;,,-*r.-,.-=1/>#D7:,{x%,:b/xak=11>0*%+\u003c7}DsFx=81x>B>$Eur1{0g}=o.1\u003cF{F:.o*.oi\u003c8>{*+B1+,..;,7.,*=.,:;-.:-+%0)~$7Ader$=",
+      "                      -+-=aDCFo/%\u003c/{0.-.=:,,::;7;o....n{r$=o:.=/%F*-:;x%=}\u003c8){%%=1o}3o#(l}t787;1>1\u003c{;8+\u003cC>r%ED1~.*,}7,,/>7~il0(>0>*,:,-k-.*:-....+o}stoo{{$07,,t>",
+      "                    ,-*:,,+F17i~/>7+)/--;:,=,--{ox;-=o0%{=2-..-.*-:,/d=r+c)>+7+%>*$7D#\u003c#>;.:-e,:F}F}{}1000}8so*7:{7\u003c;;-+u7+{=gb~ExFx\u003cBFF}%=:.:..=;1/7x;%0=rxl--+=-",
+      "                    :..-.-}fo10%et1=01=,...-+.=+1re>/-*>*)}%0;+xwh\u003c~*(~>0)b/e~k;1+001100co-..;-$B}F;$}EurD10gb%1x01\u003cF/F=}i#Bi\u003c{}1CA=$;}fo8(lexc-0o}\u003c+2o1=}+)7,.:der",
+      "                   .+-,,=::7~=ret0r7{r*b-:,F*Fo}1};#f>%\u003c8}+x*={;}1-r-*x}%~%;x\u003c{=0;c+03%03>13}0317$C1/>w1E/>/.0$)br{a3W08{03108X0N%tW=7B801rCAEr=;r>0:%}xF\u003c%x.}-i,{i",
+      "                   ,..,+;,.=\u003c0/o+1t~=0xF1.:\u003ctu88\u003cB}1/0//\u003c/>+1}+if7i\u003c~0,%+;\u003c/~>+}(\u003cEBB%&;1x$207\u003c#+D7r0FFer}c/}\u003c0Dx3w1\u003c338xA0)#K&ak001M0W18F3onstB=}\u003cEx#+etu+.+:-,:*#.",
+      "                  :--,,:..:1+>~}i{e7}>00b*e70;31$7+7>%%o=st1{xxo7;x7tx11{r*+;o0F1oFFx}}E}(C787\u003cEDCBx7xor(7*t~7$=c0DEF@cK+){r0&We%(M@}\u003c0MD0xA}$\u003c1x03$b18o/;010,.,--37",
+      "                  :-.::=x.0:,7*0=\u003c}rn0/7b:-{F}FDFF1;7f*i\u003c8+{xx=*;{f/r+0Bt0=0;c/}-8;@@@X#>7ndF0BcCxx0A/1wBiFx~8\u003cD+\u003c{e+E;3XKN11%0#o##AxKKMN{#0>t$rnFAg>\u003c*+0*--:-};-:7i",
+      "                  -.,.-*0.-**a0*00}71{00con{*1%*xC7;Aet0rn>r=*%=x7~}1{\u003cEA>&B17x#{{+81MX%30E\u003c0tEC0;c\u003c8WM3c++\u003c\u003cAend\u003cBBc{}N&3/>M30NWN88XWXXe%k;010>~#E0cons%.,,-.=:,:-+",
+      "                  (:-:.,,+.,*.~or(*e7x=7;,\u003c{{o%>xD\u003c#Fe0oer}=}1\u003c/}7owh7Be(N>0)br1a0;3N%011K#3XK%#3=0x@38r8tu#n{$0\u003c:8xF}7FF8}#iW(A38330+%W;}@{r3FAt7>{\u003cx.=1-+.+:-:,:nd",
+      "                  ..:,.*=*.\u003c=:,/*h%x\u003c\u003c1>x)bo>+=;0F>317>7c1nst{=0717C\u003c$tX#W{Ag\u003c1$0AXFAF@{}C1{C3NK{C+=18#fKr(%WA10&;0\u003c128;WW&00Ne&d3r(#)33M&/%11iFeD0>E7b*==k.--:0:-0.",
+      "                  .-,...:::.i-:(o=0=*rex1}11xo=*o3Cxns\u003cx=:x\u003c0;1/t8BB&0&N:X@3#80FFM0Kf8i@80Ax+=1;0N&8K#CKM#8Xc832EEcB$CFrN0@XA&cNMM0NM>NhAXe8D{C)C78\u003ck/}...:,:0+-**t",
+      "                   -.:.b+.x,:-.+->}*f,i=~){x=~{;of/#(0e%{11>xE17x0A+0X&NA3Mer(M)&%X1&>whi#WNAXN)&&3a%0x{A0W#A38K0\u003c%X=0xF@;KetK@n{rAbXAx8@FFWF17D8(iA0..x::*;:-::,:.",
+      "                   -:---=+-;:c.:=+;c1;~0+e1d1r/7+=\u003c08D}={il#ExAA)brN0k;3X001&30#&ns@>K@W@7;r@t3Mn#rgAM077383@F};if(i\u003c8)3N@A3;83or(N&@c=3Ac\u003c3NC;B$+){1+x-+\u003c:.,:-01+",
+      "                    ,:.-:-+f--.:**x~/-:\u003c+/:,>eo*=%1~\u003co}1o=7D\u003cFr&nd##XAAX&01/>Xh3M30A@0)bMeWk%80A01XN8AMn31x=XM07@%W3urnW%gW:0@&FFFAF};ifKNX8N@F+31C~f>r(l7~.=;-:.;",
+      "                    k.-:-,:=;-;,,.}x=.*;o;r7+,;-/07}%1x{1FF\u003cE$;XfAK#8A&x0=@;&&Mr@l#K&KM;N\u003c%88;K+@){@@&803(D{}&0M%>w3i}eMx%3WbM#3AW8KAA1@#0MMn%tx=E\u003c~/>7o*urn{,--:",
+      "                     ea::-++--1=%**0~+:,.BFA*r,:u1o11gx/{x11FW%F0%ifX@E8N{xA%AN}%C#8MKtXWXAc\u003c8#@;#M+#K&eK%erA3)}M0%X@wF1le(xN%MNXe0k8WX00M83@&o{}tA>-\u003c7o1{e.:r::.",
+      "                     :,-=-;-=:;{e1-x\u003c*.:b:.xF,F1FF~;*f(7*1>{7MXW0Nfo#BlW%MX0#N#02M;cN#A{0K#d&0&XM}NW1/>KAX0%(8KM)%AKaK@01WXW10AC#@8tWA3&K&;MX#7r={==b10/F%x11o\u003c;",
+      "                      +:::-0,}1}FF\u003c1+,=7.+\u003c~):-*=~;}=1r(+Axc\u003c0;c81ME;N+&%8r@M0KA(X0@\u003c8A08%WDA#(80E)&888#80W0XM100@8n0t@8%#A7;3Atu8n{@0b:3x@K3FFF}*if/1~8){o771;B.",
+      "                      ::.:,0=\u003c\u003c:,FFx;\u003c7:==,+{:++.o070}0%etc=0;F\u003cX88KA++){r3nder(N)0\u003c01MKNhW3EK&Nx\u003cMrKMNXXA0M01W}0Wns3x=AK87;retur3X3%%:KA3F&#MF}\u003c%f(+>~)>1+=1+}f1",
+      "                       +=:~~+e.:,~1=-,,,-->0\u003ct.\u003c./F71r~t8 n{xAx80xM@FF8&3@i0(i@%&0N+=M;}%or(leK1D%3c\u003c@28W3X+M%Aen}Xr%N)@\u003c3MWA87iWe(8K0XKA@a3N0X{}=: =c++st==1\u003c*\u003c1,",
+      "                       .{=1xx,.,>}7{r(:,-o;=xc*-271=\u003c~o/C1nd{737)}E01/WwKi\u003c 18&0& r3Wk;01XWMB00CoW3Wx@&xN3;#etu8%D} b&W FF&xFF\u003cBAf(iN3)N0+8X88f%C(:-o>o0xx}=2+\u003c+x7:",
+      "                      .0;,1--c--s>/.7xF--:,:-\u003cn{.g*>ox{:FF0FxC,f(*\u003c%\u003c{x+>~8}>%3(Ae%> 0;0*W28;c8\u003c)\u003cXend0X+@)W##}%0M #lx/}0N%1re1k @1~/=8#}*K7s=@o0x \u003c;7e -//}:,::=:,,",
+      "                    .:n .1b+0-: 0},F,;:+-D C {.+:,//=%1:l:,c8 8ox12}# 3+){0xn08r( 37W01 K{0ileCx A/+r3a8=@~*01x#{K~nsK~$W17#8re  rWM1g3x3xFFFF~\u003c};x,-i+x.,= *{.:x .(.",
+      "                   ==/:  %//\u003c*,78 .:.{  o1;*-.-(xe  \u003c :c01 FE x+K\u003c0Kx{e@(W07\u003c00 >03ilW11>\u003c#W 3%~&K10K{=00=N>\u003cNx@783#%rexNNW\u003cr=b{3xFFFFFF3~if%X\u003c%x B+.};.x *1l1+.=0 c~",
+      "                  .,c.  t{.,ox7:,:,,;70\u003c -:+, F* * ,+i}B :8>{7+N1\u003c0#o3(Aex =K*cM}20DXA+}{r#N 1r(+1X@ 1>Awh1le(xA0X@ %x ;# 3%XN00>-nXtx 8x0{#reN@X0C-\u003c.%0.:01x :*    -\u003c",
+      "                  -8,: - -:1-de,-.-: 01-:--=*.(~++,=--  - .70+1*%  n0  MKx37; =t8o K$ }x0# FF   };if%1K 1%oK=3>}for3 X &A01c0% =   +&{0/n%ArM )}7{x/ =~i~e-,>0:+ .",
+      "                   0    .,. >-, .     F-:   =-f--:-::x = $.*or&l#t8= / M &/;c K  r{nKe ~>A%301A>{1ilK{ %%)  1C & 10x}%%= ~n* 8N0x 03\u003ce}+8n{#X ~3=F=8 ={}  -o7\u003c; -     .",
+      "                  ,:br   ;0.0 1     .--  - F:  -:;7x 7  1\u003c,F3N1 F}3 0(i 3)A#8=X@ Wo ( e ${ ; 01K8 @88)K%8 d  %cA  01/x@hi\u003ce  ># bX a/ @11K1110 &   >:  --;,  ~  -     xF",
+      "                   ,1F - =.. i  >\u003c} :,,=.*,;,.-\u003c~  ; 7 \u003c1F~; + ) # n  {     %   >8X%e$ >#)BDxa; 1 0 N& 0   M}x  X  ;7e %rN  g :08 MFXN&}%%~ i88 {x # ;-\u003c ::.0:  o  :  .;",
+      "                    e7+   bx>ak }1\u003c81,--c- s   ./.  r-t01  &g *M% F0  1 ;  8i W) ~+  XN  KNl/CcA>A* 1&~ cW0 {8 0~3MX )N\u003c 30/w&   X&>{8W e M M 10  0%,+% .   +F. r  u  {:",
+      "                    ; ,.> Xx \u003c( \u003c8+{ -+ -..  .  t- - *  ~8#   &3r       )  3 /> + \u003cK 3>  /3   ; 10 +  X{{ st7=@  70r t  1  gb 17%   *0   f @\u003c  {  \u003c  }1o-+l,=c 0 c.:, :c",
+      "                      x}r#  X  F  KM  .: :0,  =  : o B-o  -  s  =  } > e= r0 r    A{  1   ; / \u003cx8 { 8 1 83 N( M @ K;0@ 2 ;N   o#  d  8 )   1   M X3  A  b  x *      0",
+      "                   ;   3  &1+A    X1@3c=: .  :xh   - 00 +  C  # A x x c     = #0A  etu n  X   0&>   %   % * +   W   }   ( X# %1~c  7      K      ~ @K\u003c  -- : }e   x) .,-",
+      "                w     A=N  r }  13@ 1     , :-          \u003c\u003c 7o  0    F%W ;  (  \u003c    ~1;@     e  K%   1 8\u003cc  0   ~      3    8w    o+      ak   @ 1    X   + . +  r     ,",
+      "                0 W  B F   e       K  /x=          >8   A         @         &   ~   K  0      {      l         #    &             F   0    @     /x F F:  ;-     -  +- ;:",
+      "                    tu           #  F ;  / \u003c )    1  { r /  \u003c   F     # % 0  7  8         w  * W @        0             &  7       n      %\u003c    ~   f K       1x   7   :",
+      "                 d                  1    ,a   7= +3     s  =-                A   }    ~   7     0}   0N          X  ; +                         > K>  a  1        - st  >x",
+      "                x        i %         {  o       }  \u003c            B            h   +                    n  3                                                  =  \u003c",
+      ""
+    ],
+    "colors": [
+      "                                                                         025444444444433323355444433443344444552",
+      "                                                                       0254444444433555555554444445444333444444451",
+      "                                                                      1544444443355544444444444454444444553344444450",
+      "                                                                    0344444444455444444322223444443222344445534444452",
+      "                                                                   05444444435444444333444334444434444333444453444434F0",
+      "                                                                  054344443544444443444444443444444444444444444534443350",
+      "                                                                 054334443544444444444444443444444444444444444445544333F0",
+      "                                                                054234435444444444444444444344444444444444444444455444233",
+      "                                                              0B3332443544444444444444444434444444444434444444444445444352",
+      "                                                             HB233244354444444444444444444344444444444434444444444445444352",
+      "                                                             1F3234434444444444444444444434444444444445344444444444445343250",
+      "                                                             023244344344444354444444444434444444444455545444445544444544252",
+      "                                                             222334343444453455544444455535554444455555535554555555555533335",
+      "                                                            H2223434334444445535555545554355555555555555355554555545444533441",
+      "                                                            GB123344344444445345555445553345555555544454345454544444344443333",
+      "                                                           0GG1223434444444443444444444423454455544444443444444444444444443321",
+      "                                                           0G22223344444434433444444444423444444444444442444444444434444434222",
+      "                                                       00HHH122224344444434434444444444323444444444444442344444444434444433321G210",
+      "                                                     IIGGHI10222                                                            2HIHGFG0",
+      "                                                   0HHHBCH122222                                                            5GIIIHG51",
+      "                                                  0IGBBFBGF2BF22                                                            43HIIIIHF2",
+      "                                                 0HHBBBFFGBBB222                                                            442HHHIIH51",
+      "                                                 HIGFBBBBGFGBB53                                                            343HHHHHIG50",
+      "                                                00GBBBFFGFBBBBB2                                                            124GHHHHHHFG",
+      "                                                HGBBFFGG2FBBBBBF                                                            1141HHHHHHH51",
+      "                                               00IHGFFFG2FGBBB22                                                            HH21HHHHHIIGF",
+      "                                              00IIIHGFFFGGFFBBF2                                                            1G21HHHHHHIHF1",
+      "                                              I0IIIHBGGGGGFFF222                                                            1I1GHHHHHHHIG5",
+      "                                             00IHHIIHHHHHGGFFBBF                                                            IG1HHHHHHHHHIF2",
+      "                                             00IHHHHHHHHHGHI13FF                                                            121HHHHHHHHHIG50",
+      "                                            00HHHHHHHHIHBGH02222                                                            21HIHHHHHHHHHHFG",
+      "                                            00IHHHHHHHIHHG013322                                                            0HHHHHHHHHHHHIG50",
+      "                                           00HHHHHHHHHHHH0034321                                                            0HHHHHHHHHHHHIHGF",
+      "                                         00HIIIHHHHHHHHH00244201                                                            000HHHHHHHHHHHHHF2",
+      "                                        0IHHHHIHHHHHHH0001442001                                                            0000IHHHHHHHHHIHHGF1",
+      "                                      0IHHIIIIIIHHHHH00014410000                                                            000000HHHHHHHHIHHHG5G0",
+      "                                    0IIIIIIIIIIIHHHH000143000010                                                            2000000HHHHHHHHHHIIHG520",
+      "                                  IIIIIIIIIHHHHHHHH0002420000011                                                            22000000HHHHHHHHHHHHHHG520",
+      "                                HHHIIIIIIHHHHHHHHH00022000000022                                                            0120000000HHHHHHHHHHHHHHG520",
+      "                              IHHHIIIIHHHHHHHHHH0000210100000223                                                            0001000000H0HHHHHHHHHHHHHHGF20",
+      "                           0HI121IIIHHHHHHHHHHHH0012000100001344                                                            000000000000HHHHHHHHHHHHHH22F520",
+      "                          II124552HIHHHHHHHHHHH00120001100013443                                                            5100000000000HHHHHHHHHHHH25552F51",
+      "                        0HG245555331HHHHHHHHHH0012100012013443332121GGHGGFFGGGGGGGGJLF666665S6656666SLKHGGHG134442GGG122222445F10000100000HHHHHHHHHH234555F25F0",
+      "                       IH135555433331HHHHHHHH001320000023444431122211GGGGGGGGGGGGGGJLLF6666666666SSBBBKHGGGH244421HG11222222345531000120000HHHHHHHI13333F5553251",
+      "                      IHH1555F33333331HHHHHHH002320000244432112222111GGGGGGGGGGGHGGKLLLKJJKFS6SF6FBBBBBBBFG244431GH12112222222344430HH120000HHHHHH133333335551152",
+      "                    0HHHHH3543333333321HHHHH000232002343211111111111GGGGGGGGGGGGGGLLLLLLK00HHG0HBFBBBBFBBB5443241GGG111222222222FFBBBBFG2GG0HHHHH1233333333F51HG51",
+      "                    HHHHHH2F333333333320HHH0000123FF21GGGGGGGHGGGGGGHHGGGGGGGGGGGGLLMMLLLKIHH0HBFBBBFFBBBB3422342GGFFGGGGGFFF6666BBBBFFFFFFGGGHH0233333333332HHHH50",
+      "                   IHHHHHHH23333333333320I000HGBBBBBGGGGGGGGGGGGGGHGHGGGGGGGGGGGGGFLMMMML66FLFBBFFBFFFBFFG3212444F78888667888888888M7FFFFFFFFFFG1233333333331HHHI2F",
+      "                   HHHHHHHH1333333333322200GBBBBBBBBGGGGGGGGGGGGGGGGGGHGGHGGGGGGGG6SLMMMLLLKFBFBGBBBBBBCB21GG14444577788888888888888898BFFFFFFFFFFFFFF233331HHHHHH50",
+      "                  0HHHHHHHHH233333333222220GGBBBBBGBBGGGGGGGGGGGGGGGGGGGGGGGHGGGGGSSLLLLLLKLLKKKLFBBBBBFF2G2GGF344456888888888888888888N6FFFFFGGFFFFFFB2332HHHHHHIFG",
+      "                  0HHHHHHHHH123333332222221GGGBCBBBCBGGGGGGGGGGGGGGGGGGFGGF6FGGGHFFMMMMLLLFSSSS6BB6LLLLLLFBB3FFF344435888888888888888888N6FFFFFGFFFFFFG2331HHHHHHI2G",
+      "                  HHHHHHHHHHI1333333222222GGGGGGGBBGBBGGGGGGGGGGGGGGGGBBF68BBFFBBBMMNNMMM6678776S6LMMMNMMM6BBBB6534445F888888888888888888AFFFFFFGFFFFGG331HHHHHHHH1G",
+      "                  0HHHHHHHHHHH2333322BBGGHGGGGGGBBBBBGGGGGGGGGGGGGGGGBS78886BBBB6MMMNNNM6888888888B6MNNNNMNMFB7875444458888888888888888888NFFFFFFFFFFG132HHHHHHHHHGG",
+      "                  0HHHHHHHHHHH0232222GGGGGGGGGGGFBBBGBGGGGGGGGGGGGG5678888886BFLMMNNNNM6BBBB7788BBB66MNNNNNNNL788543344888888888888888888888GFFFFFFFFG221HHHHHHHHHG0",
+      "                  0IHHHHHHHHHHH022222GGGGGGGGGGGGBBBBBGGGHHGGGGGF667888888888LMNMNNNNM68887677777888867NNNNNNNM6545754488888888888888888888M6FFFFFFFGG20HHHHHHHHHHH",
+      "                   IIIHHHHHHHHH0122221GGGGGGGGGGGBGBBBGGGGGGFF66668888888888LNNMNNNNM688888888888888886LNNNNNMNNL78854S8888888888888888888889FFFFFFFG11GHHHHHHHHHHH",
+      "                   00HHHHHHIII00022221GGGGGGGGGGGGBBBBGHGGGS666678888888887MNMMNNNNM68888888888888888887LMNNNNMMNML656888888888888888888888896FFFFFFGHGHHGHHHHHHIH",
+      "                    00HHIIIIIH00002221HGGGHHGGGHGGBGGGGBGG266668888888888LMNMMNNNMMS8888888888888888888886MNNNNMMNNM8888888888888888888888888MFFFFFGGGGGGGGHHHHH00",
+      "                    00IIIIIIIH00012221HHGHKJGHHHGGGGGGGGGG26668888888888LNNMMMNNMM6888888888888888888888886LMNNNMMMNML888888888888888888888889GFFFFGGGGGHHHGHHH0H",
+      "                     00IIIIHH000222221HHHKKKHGHHGGGGGGGGGGG668888888887MMMMMMMNMM688888888888888888888888887LMNNNMMMNNL78888888888888888888888F2FFFGHGGGGGH0HHH00",
+      "                     00HIIHI0012221221HIKHHLHHHGGGGGGGGGGGG6688888888LMMMMMMMNMM688888888888888888888888888876MMNNNMMNNM788888878888888888888872GG22GGGGGGBBGGGH",
+      "                      00HHHG1222102331JJHHHJJHHHGGGGGGGGGFG666888887LMNMMMMNNMM68888888888878999878888888888886MMNNNMLMNML888886888888888888888G21GGGGGGGGGGGBBBH",
+      "                      000H12222102332GJHHHHHJHGHHGGGGGGGGFG6656788LMMMMMMNNNML6888888888888779A87788888888888886LMNNNMLMMNM78766888888888888888FG21GGGGGGGGGGGGGG",
+      "                       00122321013331IHHHHGJJHHGHGGGGGGGB G66SF67LMMLMMMMMNML68888888888888877A7788888888888888876MMMMNNMMMML7568888888888888887G21 GGGGGGGGGGGGG0",
+      "                       022232100232GJJHHHGHHKHHHHGGGGGGGBBG66F57LMLLLLMNNML 68888 8888888888777788888888888888888SL NNM LMMLMLF68888888888899888F211GGGGGGGGGGGG230",
+      "                      03113HH0H0H2GHJKHHHHHIHJHHHGHGGGGHBBGSJKHLLJLMJJMJJJNMJJ8888JJ J88J88J8J67JJ888J88J8J888J8L8 NJJJJJMNJMJJ5 8JJJJ88JJ8JJJ8J7G 2GGG HGGGHHHG2HH0",
+      "                    01H 033H1H0 2GHHHKHHHK L HHHHHGGGGGHBHHKL KJJMLJN NJJMMJJMLJ8 8J8JJ 8J8J8J68 8JJ8888J9JJ88JMJNJMMNJLNJJNNJL  J88J88J8JJ998JJJHGHHHGGHHG HGHH2 130",
+      "                   003H  33220HGF HHHJ  JKJHHHHHGG  G HBBB LL LMNJJNJJJNNNJJMNN J88J88JJ8J88 8JJ88J88JJ8JJ8J7MJNJMMNNNJJMN9JNJJLKJ8888888J8J88J8J F21GGHG GGGGHH2H 03",
+      "                  HHHH  23HH2GHHHHHHHJJJ HHHH GG H HGGBB HGLKJMNNJMMNNJNNJ NMJMNJML788JJJJ88 J7JJJ88 JJ887JMJJJLMNN NJ MM 9NNNMMJHJ88J 88JJ8J8888JFHGHGGHHGGG H2    H2",
+      "                  HHH0 1 HH2HHHHHHHH HHHHHHHHHHGGHHHHH  H HGKJMJN  MN  NNNNNN JJMJ M7 JJJ8 J8   J88J8J8 LMJNJLJMNJ99 9 MMNJJ99 J   J8J8J888J8 99JJJF GGGGGHHGG12 H",
+      "                   2    HHH GHH H     GHH   HHHHHHHHHB 5 FHHJJNJNNNJ J N NJJJ N  LJJNM JJ888JJ68JJJ887 MNN  JL N J9JJ99J J9J N9MM F8J8JJ8JJ88 J9J8JF HGG  HGGGH H     H",
+      "                  0H20   22HH J     HHH  H HH  HHHGG B  BJHLNMJ NJN JJN NNNNNJNN ML M J L7 8 8588 87LJNJM M  JNN  J9JJ9LJJN  N9 NN 6J 8JJ8JJJ8 9   FH  HHGH  G  H     20",
+      "                   H2H 0 1HH L  JLL HHHHHHHHHHHGG  H B BBBGM M N N N  J     N   JLMJML NNJL777H J J NM M   MLJ  N  JJJ MJN  N 9MN MF888JJJJ 889 J8 7 2HG HHHGH  3  0  12",
+      "                    22H   JLJJN L6JMMHHHHH H   HGH  2H5BB  MJ JNN NN  J N  NN NN JN  NM  MNJJOHLJMJ JMJ JNM LM NJNNN NMJ NNJNN   NMKJ88 J 8 8 J9  8JHHG H   GHH H  2  1H",
+      "                    1 HHK NJ JJ LLJJ HH HHH  H  HH H 2  JBK   MMN       N  N JN J JN MN  JL   L JJ J  NJJ MLJMM  JNN N  J  NN JJJ   J8   8 8J  9  J  GGGHHHHGG H HHH0 H2",
+      "                      JJJN  N  L  NN  HH HHH  H  H 2 FHJ  H  J  M  J J NJ NN J    MJ  J   J J JJJ M M J MM MM M M NNJM J JN   JM  J  8 J   8   8 88  F  2  G G      2",
+      "                   L   N  NJNM    NJNNJHH H  HGG   H BB J  L  M M J J M     J MMM  MJM M  M   LMJ   J   M J J   M   J   J MN JJJM  K      8      J 88J  H1 H GG   BF HHH",
+      "                J     LJM  J J  JNN J     H HH          JJ JJ  J    MJM M  M  J    JJMM     M  MJ   M MJJ  J   J      M    MM    JJ      88   8 J    8   2 H G  1     H",
+      "                M N  L L   N       N  JLH          BB   B         M         M   J   M  J      J      M         M    M             K   8    8     J8 J FH  21     H  JH 4H",
+      "                    LJ           M  N N  G G G    B  B J J  K   L     M J M  J  M         L  J M M        M             M  L       2      8J    J   8 8       GG   2   H",
+      "                 N                  J    HG   GH HB     B  GH                M   J    J   L     JJ   JM          M  J M                         J 8J  J  G        H HH  44",
+      "                L        L J         L  L       G  B            L            J   J                    L  L                                                  H  G",
+      ""
+    ]
+  },
+  {
+    "x": 528,
+    "y": 180,
+    "dx": 3,
+    "dy": 5,
+    "rows": [
+      ";0>turn1\u003c7F>3}Fx3~/FD\u003c}80#>81{3+x1;8f88#7}$>xx;\u003c\u003c+27$A+>ADr80d8BDC$08>Bx0}hF7=Bx7\u003c7brea$;${D0F130FDns3x=FAF7;\u003c##}r3{}{\u003cD",
+      "{F}/{+>wh$l8xxBE8xCe>A;0/}0ExD\u003cCB70txD0xFF;r\u003ctu=-{1gbE3x##F8F$}D1f(1\u003c~)$x+#17}f+r(}ABCx#E107E\u003c;3+1)8rFndF1$})E#0\u003c/Cw,}le",
+      "}E;*=+31Fe8der(Cx7\u003c03x}w1$lx(\u003c{{)1$~8B;{10A3F%%coF*3x=0\u003cAC;EBt81n{FD{{0{BF$F+0A;=~1B18/{D+01;{>B\u003c30etc>770}7$8;E++${r\u003cn\u003c",
+      "FFF{;/f0$380E1>0*0#Do#(*8t3F3{c1\u003cF8{}+A>{r>3%/r\u003c8x+\u003c01/}7FFle(A7F7A}%a3D01A001~0c}n/txD\u003c808;r{Au{nF#B7:*AE}C1F}}8\u003c0(\u003c\u003c8)",
+      "}3/+o7x$C{{x${1{}for(letA=8;c11\u003cxxcxF)Br8nx#o7c7}\u003c01F>w}ile(0$0}bDe}\u003c;\u003cBD}B107%o{s+}1\u003cxF7;rBtu8FA$gbx0x7F#78{8Bi}\u003cB\u003c8+01",
+      "11%>(l%Fc808\u003c%128;\u003c++)#=e3De17cAo>7\u003cB#wAi7}(+}7\u003c{C+$0{0D13#CA0{}nst+=13F7\u003cFetor11F~b}0A0o>F$77;1>1F$$x1x1x17}AoD{l1t>/=;",
+      "3*1~+/0n\u003ctx7/=77%rE>urn~rgb:0xB%>FFB}DifDB>88{XKD1;03%r3B$tc=3>x\u003c12*FE+xF0r=n1/A({){+17B>=8ile>CB%B7re~k#31B381F7Ao1s,\u003c=",
+      "f7r~/}tx=#;%+1F87c++B$7exdeC(0~}#A1F3~1{{+(F>8Nb#eokD0#AC83}0\u003consCxFA{AC3re>#/n{r3b:oCF81~\u003c=};iA$i8{F>==B1{}A$r1$et$=:=1",
+      "F7;1e%uC{11gb:A}FFFFFF{xxfBi\u003c}){F+=B1+f1{x$e#c=3&c%A{8Bc++3}0{n#Cr>c01E1xx>w\u003c+lA(@>B/bEA3=x/*0%13%={on1tx{0#F\u003c/ret{>x%01",
+      "#0o\u003cr#ak;1111A1{*CoA3F\u003co01+7\u003c0>{$r0{%g1:>*FFXFFF};xf}=$A1$#+E17}{o#($etc==+c*~%8;c#+E{>e3+%*1c\u003c\u003cF01C3{}i$e(x>0>>3$F0701\u003c",
+      "C1n+7A=+x7$xreo0xE{Bg\u003c*0x*FF}1F$\u003c~f1F*%*x\u003c+%1;{f8$(l*1B}>{#\u003c>27Cc=>8A$8F1e}8=)}/0//>w+ole==10)b11a0381\u003c8AAFxF}8}\u003c3$>=*7\u003c",
+      "o{==oxxf(i\u003c=){7+=x~Dxxr+le7c%x=c\u003c1o8~}x+8WWen>7r/c=%%xFE>w3$E#}x>0)3rEaC0%1{0A7}0c0X%C*}=1/7~x\u003co=}1CA7o:FxFx\u003cF8F}E8f(i}8",
+      "1/7**1l1(x>x=br*=A{F0\u003c011/0\u003c107tx70+%C@WMW%3A8XKbB0xFo8FFF${1$>=\u003c0\u003c{C+}=\u003c}#\u003cr1A0t%=03AC1~81\u003c++)71e=#er%>7}\u003c0~+#8A>l77%*:",
+      "+r\u003cn*ex(1)0*>+/o~holE(x0~)~>eo/;11100XN%coKXK8@0WF7Br{01r1>C{{=~}>8B{87+;3f*F3&)&@+%1N}f1r$let~{{*1o~2$Dx}+)}#{n3$r(1)},",
+      "~t0r+\u003crg\u003c:{xoFFFF\u003c*}\u003c>(778{{1/x%}${oN%X@A8883NXAX\u003cEc+#{11BE7e{o7D}#01/>w3ileW@00AX3ea&#38#0\u003c}007on~1x*10{8;/etur7Argb~0x",
+      "710xFo**+*1~7+*i\u003c8\u003c\u003cx+0/;}*>r(1e7c=FFc1A77&MW+&{r#nde\u003c${E$B#=/Fwh>{0#{101ox3a%;01\u003c$1800c7B83{>Ax0/ore\u003c7rn#/1x108>B{FFxo;",
+      "~0o.0**~+xo*=>+{*7F1;Be1;.+:*:+,,x--F*FC7;CEF8F88{0+0A>}f\u003cr}08}x=F;{*o28;o3C)}3xnEBr1c)=.0=*>,:i{o*x=0F1Fea>1310#111x}-.",
+      "g>:0-1~%F3F};i80\u003c,8)=x*=--.,::.*:;.:-=,,.+/>$EAB#r$n7e7(1{}E0AE}#hx7A*x>0)b>e\u003c0;---011=:-  s-:,0,=,;r/=u1>%3>x:0xF{://,.",
+      "c~os{x=*CF7;r{t>oo{=g>{.xC1071:o;i*,--\u003c:,x..1;}fMr(leF3=0Fc>1{A;B++B}r31d0$8c)=\u003c.%*+:hioe(0>08bre,.*7x\u003c3~101con7>10+.F7+",
+      "*/1\u003coxF>87e#uDx{1=b:>F}F,>FFACifEiC,1.E+=1*}}or(%A/c={7CD02E;x\u003cC7{rA$0e\u003cN1)7}\u003c-707,1:7(B>>)3re}-,{oF>71>{coB{tD$0xF+~{et",
+      "1/7;0+}-#r\u003cnd{3Fcox\u003c~1F}#h1l%K\u003c>0)b0FCFB\u003c{#0A%70c0#$AC=1A{77{\u003cBxC8>770:087\u003c0FFAF\u003c{$Di$18{%+=M&}fx~(3etc%1$C#0#F;c*1.*>:-",
+      "~*7+%//){M{n&eDB$)}\u003c>1{\u003c3D>\u003c>Ax>AEb{7aF}010017F%\u003coCFt10\u003c\u003cF7EAF1C$ExD38:0#%&WMK1\u003c0i\u003c8}>})73&X1A}F1r(1ex{=F18\u003c1D1\u003c1>:)/1,.",
+      ">w{%oe(%>D8\u003cKBa8>x}0x\u003c1E~D$F{t8}~D\u003c7>xB{}83Ar##:7xF#x{E3E{}C(i1B)3>D=@M}%AM(le0cF070x72};$>D)%rEn3Cr%*>}{0EA#+%il*x~*~:,",
+      "+;/>0:11{0cKn3C>x3xC7>xA8ur3{Dgbx0xCFF7CF};i0(7=B#{{B=x}Af1C$7At7BX;c3%23M%A%@8MenE{DBc)}\u003c}#{\u003c\u003ch$l0\u003cx=0#x#AB0;+0001x%+-o",
+      "*o11=+cx1\u003c8;B+8)C{end%1%A/}\u003c\u003c1x>w#i\u003ceAx>07KAeA1FD>$0D}\u003c8co\u003cB0x=B%%M@reKurXX3NN0#x1FF\u003c$1}8iF#i\u003c*7{~+=1;3fFr>\u003co/}+0\u003c/+0;::",
+      "/+0\u003c/={\u003c*1\u003cx7=1&8B1CEl1tcE~3>\u003c1A\u003c310E1E\u003cenD18(F)C#0$/>1h7%e11AK#b0e@&W&&0&WK00&WDE1x>0BFExr\u003ctur%%rg=~01}Bx>F*/1of(+0,.}*",
+      "-/8~\u003c+}\u003c{reo0e}BW)M\u003cB1/C7C{7eFx>0AEB\u003ca3;\u003c1D0C100con1D3A0\u003cx{&0et>K&@K%0AMXMMFFNF0;}f$\u003c\u003c\u003c){x1A=;{x>\u003cx1e1cE0\u003c%\u003co7/{7+%~{r>n",
+      ".1}0if\u003c1o8{xx+=1F}A7AN}>0/E/;8CB>0;c\u003c1EEx0FBerxW)}{0K/K@&ile(AK0&0#eaX;X8N0110WKW1Bt3D0xF3;1e>>on{{7bD0F*Fxo0FoD$$(.18o-",
+      ":ob:>%1=FF%8##ifoiB80>3#=E;Af{\u003c1lAt$x0x1\u003c18M;A#M)WA#&W%N(W0}MAX/W8hi3K3N>N0bW@a3;0{\u003cAF$#xx>+1/xF0xE0EAC1=\u003c0{1x~/F/Fx}F..",
+      ".x>>\u003c)7+x%{;0107~\u003co7conE{>1%xF3;C77CE$x&gb##A88#@FW}A8N3A&X){@M=1MAKX8%We&0#WN@#&88\u003c0A803r%n13E(1%0\u003cC1/%1+0lx%=%}=x1-:k,",
+      "+:/F\u003c0if}x\u003c81x/+1**/*1r~1#{E{~+x\u003c178;KW8)3W&A3N8(WM8\u003c0%%30&il8Mx@N#bXeak;@X8#11@K00%s>A~0oA7;r$txD#}=11:10=F%F10x~+{}*:+",
+      ":=0010/1on\u003c1B$0>F}%~F1ur+{8Wb30xFFFFFF}%%%Ni3A&{M8=%;}W8r8l&0@N@KW\u003c128;00#){#e#d@r(AD}707/>8h=:%Ex>7*bx1/*\u003c0}x0+100co:;:",
+      ",,0B0%w:0o{}B\u003c/)b{{EEC~*}0/CA0#Fnstx=#x%78AeXM@&KAg330xF83F@F%A8WMK\u003cA#0xM=1;8f0K#l1xD=0$&\u003c%287c%++{+e*\u003c1r(C\u003c*+0/1>31B}e=",
+      "..7B}1-c1+0AB{=x%7;13t3{7\u003c%g1@0x0@8M8FX;%f(388)%x&AMXMK@8&lMtc8&;M%120;c@+N{r3Kd%r&@%}\u003c01/7{ho%/(+>0)1re{k\u003c+x00110xcon=*",
+      ":~o8110h>le7}x7)Ereak>#>1B1107Mo038x3X@3K3@%tu0%#%Kb@08KAWA&KKX&XWi08){x+=1;K3oN0NetM=0%&\u003c}=00/=+\u003c{+%1xx+71E8{07}>x+*7F(",
+      "-*FF};+*(/\u003c$C10+=1;}fo1CF\u003cF1=={@N12@0#+%X{8Kn%&N(0)M@M1/%@8#Ae#8%3&Nre#kM#00A8W0X&on88##0~F*1}07=\u003co{r}b~0xF$F0F/}*0*.>\u003c3",
+      ".c81;>%12>;31+.{>\u003c*d{>B>)}0o1/*w#&Xe3x00)bX0Nk#0%001130cAn0tx=#X8#;&N@WrnM&0bX&WFFF@FF&;if(i787}x+oAB}=1r(o>tF=0x~0$::;x",
+      "~0~~~{Dt\u003c\u003cx#~.;~~~~r8}-~~~~~~~~~=KWWif(i\u003c%3{N0%18XWor3lAt8@%Mc\u003c@W838X8@M3AKdeAXcNKX@1/~~~~~e>x~~~>rAa3;0~-~11A0}~117=-=~",
+      "e>~~r(D1x\u003c01~~~~~~e{x{\u003c~~~~~~~~~~~B1@0XonsNM=M3ANK&~~uN&N83b#MA3X0F~8}&A@(i\u003c8N{x+W8W3~~~~~7%~x+/~\u003c3280FC~-~xe>>C~~~\u003c~+0.",
+      "*~~1D7{113}~.~~~~=0xFA7~~~~~~~~~~~~oFAMFFF}&@0K@X8X#~~~F\u003c}forD8~~~~~8K@12N3A+&)&Men~~~~~~~~~>/*~07le8$30~~~~ak;D1~~=1.=,",
+      "~~x$oA8+xF7-~~~~~~uF0{~~~~0-~~~~~~~~~f(@\u003c3@8x+=MKXf8&W%e3cB0;cA128;cK+@MrN#A0rA&)~~~~~~~~~~~+1~~E}8e8\u003c;+~~~~~*#$on~~3..,",
+      "~0xDFBoeAu~.~~~~~~~BD7~~~~--~~~~~~~~~~;;x3@0(WetAN08X&028Mc8&3{M0&d&r%&AXK0#@@}~~~~~~~~~~~~~=;~~001x#FA~~~~~.~{$>;8~~C-:",
+      "(le$cB0;7-:28{co+:{C0{,%~:,-ox1,:*whi%\u003c~;#0&breXA@0@8@A1A##oM%t8=0@F7%K@tWrAA+*7{}1o*.+~F:-{=/>\u003cE){x$}7+xf=r0\u003ce{0=$;0o1=",
+      "}fF{(}80:,==/>118}%+A7.r,n:e0\u003c~:;\u003c0,,:=;;0e7B&3%b&e&830K00N0K0Ko388x0Wx37;r\u003c-u,:{*-0{+=,:~11%%\u003cif{i\u003cx)>.~11;0}o\u003c{Ae81=0-",
+      "DCE}17/-;r>\u003c=~/.1%>whi++:,>1:,-.a:.+1%011+D0$nF>8=WxNAK00t&rn0r%b:XxFK&F3F#;*0>{..:,:-,,,--}r(1>1}=F;D\u003c,2+7*0o+{xeD$e3(7",
+      "+o>xe>:-:(=)x\u003c=:/{7E>\u003c*:.-0{1r+=+%x1\u003c}110xcCC}tF={0XA;rXtu@n{r0@:0&AWF7>F}C\u003cf=i\u003c8=;:.o*;1fox(l#t{=8;{1/~8;c++}{r7nFer{CD",
+      "n/CB0.-:7%7~{.+;{-7\u003cE0xF.xFFF{~:}0.\u003c*.;x+=1;D{1r\u003cx>D###;XW12NWc%+30rCn70r{c7$\u003c>}{*+h~.:}0>0xbD{\u003cD7310.---0c=n1}\u003c=07F7}0A",
+      "*}o/bre+1;oo~0.-,:87#s\u003c*=\u003c077;ret*{/1>.3:0AD7FF{8\u003cCif(i\u003c8)Wx+=1A7forEl0DB=x\u003c8o:18;%~+,+r>..+r(cFE\u003c0}//>hi;e77>7)b}0}kx07"
+    ],
+    "colors": [
+      "234234444444444443344444244444444444444444444432213444444444444444444444444443432234444444444444444444424444444444442445",
+      "243243444444444442444444244444444444344444444422123444444444444444444344444433432234444444444444444444424444444444451344",
+      "243233444444444433444443344444444443444444444322FF3444444444444444444344444433432234443444444444444444424444444444441234",
+      "3422333444444442334444424444444444334444444432236F2443444444444444443444444434322223444344444444444444424444444444442234",
+      "442233344444432334444442444444444334444444443235SF244344444444444444344444433432F223444334444444444444424444444444443224",
+      "4323333444444234344444434444444433444444344323676F2443444444444444434444444233326F23444333444444434444424444444444443213",
+      "43233333444323442444443344444442344444434432F6897524434444444444444344444432432F6623344423443444434444324444444444443122",
+      "4322333344323443244444334444432244444334432F6M997534434444444444443444444423432587S2344432334344434444334444443444443122",
+      "432233344323444324444434444432244444323432F68899853443444444444443344444432433268865234443333334433444334444443444443223",
+      "4323344322344432244444234332223444333432227888888S3433444444444443444444423432289886F23453333323433444244444434444442223",
+      "4323443223444333244444234332234433334322222G222896233344444444443344444432443222FG22222343222222333443244444434444442234",
+      "33233222333333332434442332333433333433278887222222233344444444443444444423432F222788872234333332333443344444434444442333",
+      "332222333333333324344422233333332233368888888888863433444444554344444443344337777888887523333332222442344444334444442321",
+      "33222333333333332434442233333333333578888888888887343445555544334444443344436788888888M7S3435233322332444443244444432311",
+      "332223333333333323234423333332F3357888889888888887F334455554433455444423443588888888888986533533332323444442344444332222",
+      "4322222223333222223244233322222F677777777788888887F34445554433455444432343F8888777777778776F235F232224444432444444322221",
+      "342112222222222222324432110000000001GGG67776667888F3444555433444444433344366S667776FGGG10000111122223444432344444342221I",
+      "23211222655FF552212223300000H00000000000002G6766M8534445444444444443534436666FG1000000000  0000000012334423444444341221I",
+      "232222227S66S55322333431GKFLLG023331102110012F68N9F444444444444444353443786520000G12132320GKKKKG000234343344444433211322",
+      "2332222275S66555322345421FMNNLFF5551G15432GLF3378734444444444444435F443786F2GG13351G14455GLMMLL1133444432444444433222321",
+      "2332222166788S555223344442ONNNGFBBBBBBBBB2MN98767F4444444444444356544F79767MNNFB5BBFBBB53GNNNM2253444432344444433320231I",
+      "223222222ML9865555223344F7556MNGBBCCCCCB5FNNM778634444444444543565445888888ANNFBBCCCCCBBG9N9OF5634443323444444323212221I",
+      "523322222FM7M55S56623344367S5F5F3FBBBBBB67M8M88634443445555435O7544688888888MM7FBBBBBBF26FSF687534432234444443223222220I",
+      "2223312221F87666656633344577777777777777888888634444555544356785358888888888888877777677666777S34432234444443223232221HH",
+      "222232222223786S555563234367777777777777778886344444454455357LFSM8888888888888887777777777777634332234444443322234222111",
+      "2322322222322F886565F53344377777777777777777534544443456786F358888888888888888887777777777777343322334444433222334221133",
+      "133222222222322788MM7SFF34457777777777777S534444555567887778866788888888888888887777777777773433323344444332322444322332",
+      "0232222222234322FM87B87FF343577777777776F555667M677888888888888M88888888888888888777777777633333F33444443323322444312220",
+      "0233223222244433226BBB9S6F343677777777777788888888888888888889888888888888888888877777777633333S234444433333222343222200",
+      "02343222223444322222FF66F76344577777777888888888888888888889ANA88888888888888888888778875332FF6S234443332223222343231000",
+      "0134422222244432222222222F775335777788888888888888888888888NNNN98888888888888888888887633357FSF234433333323432232323F000",
+      "01344322224444432222B22222F8875F3578888888888888888888888888NNA8888888888888888888886F3457M72213433222332234322223435100",
+      "013443212244443222GBBB222226988776F66888888888888888888888887M888888888888888888876555778M822223332222322244322234434F00",
+      "0134421222444422GBBBBBB2222268888888888888888888888888888888788888888888888888888888888M89223233333333333343332234424520",
+      "02343223334443FBBBBBCBBBCBF226888888888888888888888888888888888888888888888888888888888M9G222333333323433234432234512451",
+      "03443223324443FB5FF5B5FFBBF3226888888888888888888888888888888888888888888888888888888M8AG2223332332244432224442223420345",
+      "13432234334442122F2FBFF22222222F88888888888888888888888888888888888888888888888888888MMG222233322234443332244432234F0024",
+      "2422234433442112222BBB1222222222G888888888888888888888888888888888888888888888888888872222233322234444442123444323350002",
+      "332234443343222222FFBBB2222222222268888888888888888228888888888888828888888888888M99F22222332333244444442123444422242000",
+      "32234444344212222FBGBBG222222222222G788888888888888822277788877222228888888888888AL2222222223332344444432222444442235000",
+      "2244444334312222221FBB222211222222222G788888888888888888887888888888888888888889L222222222223322444444432222234444225100",
+      "2344443343212222222BBB22221122222222221F78888888888888888888888888888888888889622222222222223322444444422222124444422F00",
+      "4444443431122222212BCB1221112221122222221F6888888888888888888888888888888888F2222222211211133323444444412222223444442320",
+      "4444334311222222222BBB1111122221111111111F5F688888888888888888888888888888FG01112112211112233234444444312222222344445350",
+      "4443343112222221222BBB11111211111011GGGGJG6S5FF7888888888888888888888886F56FGGGG1111111111133234444444212222222234444553",
+      "433443111222221122GBBBG1111GGGGGGGGGGGGKKG666S6FF688888888888888M88886F5SSSGKJGGGHHHHGGGG1122344444443222222222223444455",
+      "334421112222210011GFBBBGHG1GGGG1GG1GGHHLKG66666665FF788888888888886FF666666GKJGGGGGGG11GGG122444444441111222222222344444",
+      "3432111222222GHHH1BFFFB1GGGGGGGGGGGGGGHLL166666666665FF788888887FF566666666GLJHGGGGGG1GHG112444444432GGGG112222222234444"
+    ]
+  }
+];
+      const codes = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
+      ctx.scale(2,2);
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      function font(dx){ctx.font=`bold ${dx*1.69}px Consolas, Menlo, monospace`;}
+      function glyph(letter,x,y,color) {
+        ctx.fillStyle=palette[color]; ctx.fillText(letter,x-144,y+15);
+      }
+      function writeLayer(layer){
+        const {x,y,dx,dy,rows,colors}=layer;
+        font(dx);
+        rows.forEach((row,j)=>{
+          for(let i=0;i<row.length;i++){
+            if(row[i]!==' ') glyph(row[i],x+(i+.5)*dx,y+(j+.5)*dy,codes.indexOf(colors[j][i]));
+          }
+        });
+      }
+      // 逐行勾出两眼的可见部分，坐标为面部字符的列号（含两端）。
+      // 刘海、眉毛、眼角外缘始终留在原位。睁眼时直接使用原始字符。
+      const face=layers[1];
+      const eyelids=[
+        {outer:599,inner:670,rows:[[24,38],[23,43],[24,45],[25,46],[26,44],[28,43],[30,41]]},
+        {outer:823,inner:750,rows:[[84,95],[78,98],[76,97],[74,95],[75,93],[77,92],[79,90]]}
+      ];
+      const eyeMask=new Path2D();
+      for(const eye of eyelids) eye.rows.forEach(([first,end],r)=>{
+        eyeMask.rect(face.x+first*face.dx-144,face.y+(16+r)*face.dy+15,(end-first+1)*face.dx,face.dy);
+      });
+      function drawEyes(closed){
+        ctx.save();
+        ctx.clip(eyeMask);
+        ctx.clearRect(0,0,canvas.width/2,canvas.height/2);
+        font(face.dx);
+        for(const eye of eyelids){
+          eye.rows.forEach(([first,end],r)=>{
+            const j=16+r, y=face.y+(j+.5)*face.dy;
+            for(let i=first;i<=end;i++){
+              const x=face.x+(i+.5)*face.dx;
+              const u=Math.max(0,Math.min(1,(x-eye.outer)/(eye.inner-eye.outer)));
+              const bend=4*u*(1-u);
+              const upper=266+12*u-10*bend, shut=269+9*u+14*bend;
+              const lid=upper+(shut-upper)*closed;
+              let ch=face.rows[j][i], tone=codes.indexOf(face.colors[j][i]);
+              if(closed>0){
+                const weight=(5.6-2.6*closed)*(1.15-.35*u);
+                if(Math.abs(y-lid)<=weight){
+                  ch=u<.22?'#':u>.84?'-':'='; tone=u>.8?1:0;
+                } else if(y<lid || y>shut+6*(1-closed) || closed===1){
+                  // 使用原脸颊的字符分布补足眼皮，保留边缘的暖色阴影。
+                  ch=face.rows[29+(r%3)][48+(i*7+r)%31];
+                  tone=(u<.12 || Math.abs(y-lid)<6)?7:8;
+                }
+              }
+              if(ch!==' ') glyph(ch,x,y,tone);
+            }
+          });
+        }
+        ctx.restore();
+      }
+      layers.forEach(writeLayer);
+            const bg=intro.querySelector('.mz-flow'), pen=bg.getContext('2d');
+      const bits='01001110010{};[]$<>:+-*/#=ABCDEF';
+      const lines=['const frame = 0x01;','fn render(t) {','  return eye(t);','} // awake','<canvas />','0x0F  0xA4  0xC8','async init() {','  await blink();','  open(home);','}'];
+      let W,H,streams,scale;
+      function layoutFlow(){
+        W=intro.clientWidth; H=intro.clientHeight;
+        const dpr=Math.min(2,devicePixelRatio||1);
+        bg.width=W*dpr; bg.height=H*dpr;pen.setTransform(dpr,0,0,dpr,0,0);
+        scale=canvas.getBoundingClientRect().width;
+        const spacing=W<600?16:22;
+        streams=Array.from({length:Math.ceil(W/spacing)},(_,i)=>({x:(i+.45)*spacing,y:Math.random()*(H+360),v:30+Math.random()*119,n:9+Math.floor(Math.random()*20),red:i%4===1,seed:Math.floor(Math.random()*200)}));
+      }
+      function drawFlow(t){
+        pen.clearRect(0,0,W,H);
+        const pulse=Math.exp(-(((t-1800)/170)**2));
+        pen.font=`${W<600?10:12}px Consolas,monospace`;
+        pen.textAlign='center';
+        streams.forEach(({x,y,v,n,red,seed})=>{
+          const head=((y+v*t/1000)%(H+420))-15;
+          const dist=Math.abs(x-W/2)/scale;
+          const tick=Math.floor(t/145);
+          for(let k=0;k<n;k++){
+            const yy=head-k*15;
+            if(yy<0||yy>H+12)continue;
+            const visibility=Math.min(1,Math.max(0,(Math.hypot(dist,(yy-H/2)/scale*.68)-.27)*5));
+            if(!visibility)continue;
+            pen.globalAlpha=visibility*(1-k/n)**1.4*(k===0?.75:(.17+(seed%5)*.04))*(1+.5*pulse);
+            pen.fillStyle=red?(k?'#fa6656':'#ffbd9e'):(k?'#51c2cd':'#beffff');
+            pen.fillText(bits[(seed+k*7+((k+seed)%7===0?tick:0))%bits.length],x,yy);
+          }
+        });
+        pen.font=`${W<600?10:12}px Consolas,monospace`;
+        for(let i=0;i<10;i++){
+          const right=i>=5;
+          const top=W<660?(right?.83:.085):(right?.64:.23);
+          pen.textAlign=right?'right':'left';
+          pen.fillStyle=i%3===0?'#ff846c':'#89eaf0';
+          pen.globalAlpha=.38+pulse*.28;
+          pen.fillText(lines[i].slice(0,Math.max(0,Math.floor((t-80*(i%5))/26))),right?W*.94:W*.06,H*top+(i%5)*16-t*.003);
+        }
+        pen.globalAlpha=1;
+      }
+      layoutFlow();window.addEventListener('resize',layoutFlow);
+
+      let start, last=0, prevFlow=-100;
+      function animate(now) {
+        start ??= now;
+        const t=now-start;
+        const blink=t<1520 ? 0 : t<1660 ? (t-1520)/140 : t<1760 ? 1 : Math.max(0,1-(t-1760)/200);
+        const step=Math.round(blink*8);
+        if(step!==last) {drawEyes(step/8);last=step;}
+        if(t-prevFlow>32){drawFlow(t);prevFlow=t;}
+        if(t>=2350) leave(false);
+        else raf=requestAnimationFrame(animate);
+      }
+      raf=requestAnimationFrame(animate);
+    })();
+    </script>
 
     <!-- 顶部导航 -->
     <header class="nav">
@@ -1303,36 +1740,18 @@
       if (candidates.length) tryPlay();
     })();
 
-    /* ---------- 开场动画 + 导航站点名 ---------- */
+    /* ---------- 导航站点名 ---------- */
     (function () {
       var name = CONFIG.siteName;
-      var introName = $("#introName");
-      name.split("").forEach(function (c, i) {
-        var s = document.createElement("span");
-        s.className = "ch"; s.textContent = c;
-        s.style.animationDelay = (0.12 * i) + "s";
-        introName.appendChild(s);
-      });
       var brand = $("#brand");
       name.split("").forEach(function (c, i) {
         var s = document.createElement("span");
         s.className = "ch"; s.textContent = c;
-        s.style.animationDelay = (0.9 + 0.05 * i) + "s";
+        s.style.animationDelay = (0.05 * i) + "s";
         if (i < 3) { var e = document.createElement("em"); e.appendChild(s); brand.appendChild(e); }
         else brand.appendChild(s);
       });
-      applyTextStyle(introName, CONFIG.siteNameStyle);
       applyTextStyle(brand, CONFIG.siteNameStyle);
-      var intro = $("#intro"), closed = false;
-      function close() {
-        if (closed) return; closed = true;
-        intro.classList.add("done");
-        setTimeout(function () { intro.style.display = "none"; }, 900);
-      }
-      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setTimeout(close, reduced ? 500 : 2500);
-      intro.addEventListener("click", close);
-      intro.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") close(); });
     })();
 
     /* ---------- 顶部大图轮播 ---------- */
@@ -1998,288 +2417,5 @@
       });
     })();
     </script>
-  <!-- ===== 开头动画 v19：代码少女睁眼（纯数学采样；可整段删除） ===== -->
-<style>
-  #mzIntro{position:fixed;inset:0;z-index:99999;overflow:hidden;
-    background:radial-gradient(1200px 800px at 50% 38%,#171233 0%,#0a0a18 55%,#05060f 100%);
-    transition:opacity .5s ease,transform .5s ease;
-    animation:introAutoHide .6s ease 8s forwards;}
-  #mzIntro::before{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(rgba(143,123,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(143,123,255,.055) 1px,transparent 1px);
-    background-size:44px 44px;
-    -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%);
-            mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%);}
-  #mzIntro.leaving{opacity:0;transform:scale(1.05);pointer-events:none;}
-  @keyframes introAutoHide{to{opacity:0;visibility:hidden;}}
-  #mzIntroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-  .mz-flash{position:absolute;inset:0;pointer-events:none;opacity:0;
-    background:radial-gradient(circle at 50% 40%,rgba(255,222,160,.9),rgba(255,143,171,.38) 42%,transparent 72%);}
-  #mzIntro.eyes-open .mz-flash{animation:introFlash 1.05s ease-out;}
-  @keyframes introFlash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
-  .mz-name{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);white-space:nowrap;
-    font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:900;
-    font-size:clamp(64px,13vw,132px);letter-spacing:.3em;text-indent:.3em;opacity:0;transition:opacity .5s ease;
-    line-height:1.1;filter:drop-shadow(0 0 14px rgba(240,189,118,.30));}
-  .mz-name span{display:inline-block;opacity:0;color:#f6c97e;transform:translateY(34px) scale(1.6);filter:blur(10px);
-    transition:opacity .55s ease,transform .6s cubic-bezier(.16,1.3,.3,1),filter .55s ease;
-    text-shadow:0 0 18px rgba(240,189,118,.55),0 0 46px rgba(242,96,126,.35);}
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .mz-name span{background:linear-gradient(180deg,#fff6dd 0%,#f9dc9a 38%,#f0bd76 62%,#c97f35 100%);
-      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;}
-  }
-  .mz-sub{position:absolute;left:50%;top:calc(42% + clamp(84px,10vw,118px));
-    white-space:nowrap;font-size:clamp(11px,1.6vw,14px);letter-spacing:.55em;text-indent:.55em;color:#b3aec2;opacity:0;
-    transform:translateX(-50%) translateY(10px);transition:opacity .8s ease,transform .8s ease;}
-  .mz-sub::before,.mz-sub::after{content:"";display:inline-block;width:36px;height:1px;vertical-align:middle;
-    background:linear-gradient(90deg,transparent,rgba(240,189,118,.75));}
-  .mz-sub::before{margin-right:16px;}
-  .mz-sub::after{margin-left:16px;background:linear-gradient(90deg,rgba(240,189,118,.75),transparent);}
-  #mzIntro .mz-name{display:none;}
-  .mz-hint{position:absolute;right:18px;bottom:14px;font-size:12px;letter-spacing:.25em;color:rgba(245,241,232,.42);
-    opacity:0;animation:introHintIn 1s ease 1.4s forwards;user-select:none;}
-  @keyframes introHintIn{to{opacity:1}}
-</style>
-<div id="mzIntro" role="presentation">
-  <canvas id="mzIntroCanvas"></canvas>
-  <div class="mz-flash"></div>
-  <div class="mz-name"><span>美</span><span>滋</span><span>滋</span></div>
-  <div class="mz-sub">个 人 博 客 · PERSONAL BLOG</div>
-  <div class="mz-hint">点击跳过</div>
-</div>
-<script>
-(function(){
-  "use strict";
-  var intro=document.getElementById('mzIntro');
-  function kill(){ if(intro&&intro.parentNode) intro.parentNode.removeChild(intro);
-    document.documentElement.style.overflow=''; }
-  try{
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ kill(); return; }
-    document.documentElement.style.overflow='hidden';
-    var cvs=document.getElementById('mzIntroCanvas'), ctx=cvs.getContext('2d');
-    var DPR=Math.min(window.devicePixelRatio||1,1.5), CW=0, CH=0;
-    function resize(){ CW=window.innerWidth; CH=window.innerHeight;
-      cvs.width=CW*DPR; cvs.height=CH*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); layout(); }
-    /* === PORTRAIT DATA START === */
-    var PW=464, PH=424;
-    var PORTRAIT={w:116,h:106,pal:["#fbf2eb", "#f9e8e7", "#f6e6ea", "#f9e7e4", "#f5e4e7", "#f2e3e7", "#fbe2db", "#fce0d8", "#fdded7", "#f4dfe0", "#eddde3", "#fcded6", "#fddcd5", "#faddd6", "#fcdbd1", "#fcd8d0", "#decbd7", "#fcd1c6", "#e9c6b6", "#ccb6c8", "#e4a88b", "#c5b2c6", "#bea9be", "#e29786", "#c79674", "#cb7c61", "#d76755", "#9e7e81", "#9d6646", "#965b3a", "#7b5947", "#d5392f", "#d03228", "#cf3127", "#ce3026", "#a84749", "#b13535", "#76503b", "#7c402c", "#ce2d25", "#c42c25", "#b4211b", "#901d1a", "#911310", "#830d0b", "#65493b", "#593e35", "#583626", "#443438", "#482c21", "#3b2d31", "#362b31", "#34282e", "#452017", "#302326", "#600807", "#400a09", "#281e24", "#23191d", "#1c0f11", "#b7a6ff"],data:"0000000000000000000000000000000000000000000ryFFFFFFGGGHGxFFGGGFGFFFFwr0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000wEFFzzFGGBBBBwxzyxFGBHGFFEFxr00000000000000000000000000000000000000000000000000000000000000000000000000000000000000wEFFzFGGBwxyzzzzEzwzyzwBGFEEFEr000000000000000000000000000000000000000000000000000000000000000000000000000000000000wEGFEEFBwzzyyFGGFzzyFGFzxwBFFEGyr0000000000000000000000000000000000000000000000000000000000000000000000000000000000rEGFFFGwzzzzFIJIJGFFGIIJGzzzBGEEGFo00000000000000000000000000000000000000000000000000000000000000000000000000000000ryGFFFBxEzzzGHFFGFFEzGGzxGHFzywGFFGw00000000000000000000000000000000000000000000000000000000000000000000000000000000wFGGFBxEEzzGFzzFEFFzzFFFzzzGFEEwFEGIr000000000000000000000000000000000000000000000000000000000000000000000000000000wGGFFBxEEzzGFzzzzzGEzzyzzFzyzFFzyrFFGGo0000000000000000000000000000000000000000000000000000000000000000000000000000rFIGFGwEEEzFFFEzzzzGzzzzzzFzzzyFzEzrxzIr000000000000000000000000000000000000000000000000000000000000000000000000000lBGIGFBEFEEFFFEEzzyFFzzzzzzyGzzyyzEzwwzGGo00000000000000000000000000000000000000000000000000000000000000000000000000tHIGEBEFFEEFGzzzzzyGzzzzzzyyGzzzzzzzyrFFIA0000000000000000000000000000000000000000000000000000000000000000000000000quIIFFxEFzzFGEzzzzzzGzzzzyzzyFzzzzyzyzzAzGGo000000000000000000000000000000000000000000000000000000000000000000000000tBJFFBFGzzFGEEEzzzzzGzzyyyyyxxFzzyyxEzywBFJr000000000000000000000000000000000000000000000000000000000000000000000000tIIFGzGFzzGyEEzzzzzFGzzzzyxxwwGxFExwwyzxBFIr000000000000000000000000000000000000000000000000000000000000000000000000uJGFGFGzzxGrywyyyFwGFwzyyxwwrrGrwwwrrwwwwHGBi0000000000000000000000000000000000000000000000000000000000000000000000fDJFHFGEzzFwryrwwwrrGwwwwxwrrrrFrrwrrrwrxzBGFr0000000000000000000000000000000000000000000000000000000000000000000000lJUFGFGEzzGrwwrrrxrrIwwrrrrrwwrGrrwwwwwFFEwGGB0000000000000000000000000000000000000000000000000000000000000000000000uDJGGGEEEzGwGwrwzzFwIzrrrrrwEEwGwzzFyyFFGzxBIB0000000000000000000000000000000000000000000000000000000000000000000000CDJIGGEEEFFEHEFFGEFFJFwFwrwEEEFGFFEFEyzFFzzFGJo00000000000000000000000000000000000000000000000000000000000000000000NCDJIGFEEzGEFGEFFFzzFJFEEEEEEEzFHFEzzFzyGFzyBGJr000000000000000000000000000000000000000000000000000000000000000000RTRDHJIGEzzzGzGEEEFzzEGJFFEEEEFzyFIGzzzFzzGzzzBFHCAo00000000000000000000000000000000000000000000000000000000000000RRLPRSIIHGEzzEGEGzEzEFEzGJEFEzzzFzzFJGFyyFyzGzzzxGBPNvq000000000000000000000000000000000000000000000000000000000000TRvjRMJJJGIFEzGFzGEzzGEEFJDFFzzzyFyzGJGGzyEEyGyzzwJwNNNKq0000000000000000000000000000000000000000000000000000000000WRsulLMJIJGIFzzIEzGEzFGEFGBAFFyyyyGzFGJGFFFyFyGxxzzHECPNNKq000000000000000000000000000000000000000000000000000000000WLlqqutlHIIIGFGGzzGEEIFFGHoAGzyyyFFzGGtHFGFyFzGyxFzHGBNNPNtq0000000000000000000000000000000000000000000000000000000XTpqpttqpJJIIGGGGzEGFGGEGGqerGzyyyGxzGHjBFIGFGzGzzFzHHwNPPPNq0000000000000000000000000000000000000000000000000000000XRtqptuupqHIIGIFIzFGGIFGGBi8qGxxxyGxFGBgqGGIGGyGzFEzHBFDPPPNtq00000000000000000000000000000000000000000000000000000TWKqltutqqjAIGIGGIFFGIGGGHqqoqGxxxFFxGGDsqBGIIIFGzGyzHHHDPPPPKt00000000000000000000000000000000000000000000000000000XLlttuDtlppDIJIIIIGFIIGIGlggiqGxwwGxzGGliflGHIIGFzGzyHUOBPPQPPq00000000000000000000000000000000000000000000000000000XOttuuDttlttIJIIIIGGIIHBldefglGwwFFxGGBifgfpBHIIyFGzFJSRBQQQPNvq000000000000000000000000000000000000000000000000000XXRPtttDtqqqJIJIIIJIFIUUtpjjjflGwxGwFHGojiinsDAIIEGFzHJPPHQQPPPLq000000000000000000000000000000000000000000000000000XXQQKutuutqtuIUDqAJ000000000pjjFwFzFFBAos0000000000EEHURRMPPPPPPq000000000000000000000000000000000000000000000000000XWRRvCTusutDUIJAooA0F0hsBD00tooFFFxxrFlq0D0Fuks0F0GE0HJOQSQQPPPPvq0000000000000000000000000000000000000000000000000XXTRRRRRRuttluIJHijp00Bjk0ll00j0yywxrrqi0j000q0qB00zF0JJQRSQQPPPPLt0000000000000000000000000000000000000000000000000XXQQRRRRTDXDtqHJJojop00lo0llj0jFFwwrlrgg00ll0oooG0Fz00JURURQQPQPPPq0000000000000000000000000000000000000000000000000XXQQRRRRKMWUIJJIJHjoo00ljijii00xwwAjoiggiiiiiii000zF00IUUURQQQQPPNvq00000000000000000000000000000000000000000000000XXTQRRRTTtCXIIJIJJIAjj000ijiij0ww0jjqjggggiiiiil000E000HJITRRQQQPPNLt00000000000000000000000000000000000000000000000XXRQRRRTTRWSFIUJJJJGAjj0Fjiijoolj0ggfgggggiiiijBB0yF000HJVTRRRQQQPPPq0000000000000000000000000000000000000000000000WXWRQRRTTTWXHEIVJIJIFIDplrqiiiiiggggf1fggggiiiiqBqGFIIJGIVXXRRRQQQPPNvt00000000000000000000000000000000000000000000WXXRQQRRRTTXXFGVVUGJIzIJDJjroiiiiggggd18gggggiiqrpAGIIIIIHMXXWRRRRQQPNNt0000000000000000000000000000000000000000000TXXRRPRRRTTXXUEJYSUGUGEJupJtgjliigggggggggggggioleHIIIJGIJFBXXXWRRRRQPNPvA00000000000000000000000000000000000000000WXWRNNRRRTTWXXGGXXVJGJGxqqlpuliggggggfffggggffggggpJIIIGIGIHBTXXXWRRRRPRNPtq000000000000000000000000000000000000000XWTQNNNQTRTWXXHFSXXVHIGGGDtquHAggggggggffggggfgfgggHIIIFGJFJBUDXXXXTRRQTNNNPtq0000000000000000000000000000000000000WTTPNNNRTTTTXXSFSXXSVIJFGJJuqJJJtgggggfffggfffgffggAJIIGEGUFHGXDTXXXXTRTRQPNNPvqq0000000000000000000000000000000000WRTNNNPRRTWXWXXGUXXXSUIFGGUJttJJJJtffgffjiiiijffffetJJIIFEGUGFIMXDXXXXWTWTRQPNNNKqt0000000000000000000000000000000RTRRNNNQRRRTWWXXHUVXXXUJGEGIJJDqJUJUJuifgffgiggffgfjAJUJIIEzHJJFGDXSOXXXXXTTRRQPNNNKqt00000000000000000000000000000TTTQNNNQRRRTTWXXJSVXXXXJGEFGUJJDpUUJUUJvjdfgfffggfckHUJUUIIzyIJJGxBXXSTXXXXWTRRRQPNNNNqv000000000000000000000000000TRNPNNNQRRRTTTWXSUYVXXXSHzFGJUJUupUUUSSSsplffffgffglsOSSSUIGyzUJJJEwMXXSXXXXXTRRRRQPNNNLtq0000000000000000000000000RQLAANNQQRRRTTTXVJYXUXXXHEFGIUJUUuqSOSSSKsoopjffffjposvSSOSJEyGUJJJGEAXXXSTYXXWRRRRQQPNLrAtq00000000000000000000000RQLArrAQQRRRTTTWXJUXYJXXHFGGGUUDLMttMSSSSKsooooojioooosvOOOSGzFMLDJJJFxAXXXVSXXXTRRRRQPQAArAtq000000000000000000000RQLArrAADRRRRTTWXSJXXYJSHzGGIUJUvLOCuOSOSSLmpooooppooopnvOOOSzEGKvVUJJJFwATXYSSXXWRRRRRQMAAArAAq0000000000000000000RQNArrAAAAORRTTTWXJIXXXUGEFGUUUJUMvvKMOSSSSKmnpoloooloplpsLSOHyFMMSUUJJJJFrrSXXUSXXTRRRRTAAAAArAAq000000000000000000QRLrrAAAAADTRTTTXXHJXXSGFFHUUJJUUSKCCCCCKLvsmmsvspoopsqppqtsKFEIOMSUUJJJJJGwAMXSJXXWRRRRMAAAAAAAPqo0000000000000000TRNPAAAAAAAAOTTTWXXHIXSGFGUUUUUUSSSMCCCCCKCtmmmnNXXNTvqppttqpBEGIMSOOMMUUJUMDtplpDOXXTTRTAAAAAAArPNq000000000000000RRQNNAAAAAAAAATTTXXXIIUHHDMLLMOOOOOSSLCCCCMCvkhknnRXXXCtpqtqptGHIGOMKLMMMCuttttpltttuMWTTOAAAAAAAANNtq00000000000000WQNNNLAAAAAAAAMTWXXXDppCKKKKKKKKMOOOOOLCCCLCvkbaksnsvpqqpttqquGUIEDpjllppjgffegltutttttLXDAAAAAAALNNNt00000000000000TQNNNPAAAAAAAADTWXLpptppKKKKKKKKCCLMSOLKCCCCtpb6bnnspqtuqtqpqHMSGEBlcgjjgffffffdaputttttuDDAAAAAARNNNq0000000000000QTNNNNPDAAAAAADDMXLpltlipvKKKKKKKCKLKKOOCCCCCtophhknnsstttqtjpJOOHzxrljefdceddfddg4ltttttuutttAAADPNNNvo000000000000RRNNNNPNAAAAAADDDTTvtpqCltCCCCKKKCCKKKKMMMCCKtomnknnnnnsntlppsHDDtGzyriddcccdddddcg2ptttuuuuuttAAPPPNNKo000000000000WRNNNPQTAAAAADDDDMCCtjqjpCCCCCCCCCCCCCuDtpvuMtnbhknsppooppsnkktpBtuGwwAgddcccdddddgf6tttuuuuuuKADRPPPNLq000000000000WRNNNPQQMAAAADDDDDtuCtspplCCCCCCCCCCCqtqipuulpa6hhkpjjjopkbbbbklpppAEFAodecccccddfff7lttuuuttCDAMQQPPPNs000000000000WTNNPQRRTAAAADtsvCuuCtitptCCCCCCCCCCtpoicppllhbabbnejggjgjb55a6kqpglFGxqceccecccddddf2tutuuuuCDATRRQPPPt000000000000WWPPPQRRWDAADDtvKCvuuttqllKCCCCCCCCupjfedolqkba55kjidff8jpp52255kjdixGyrceccccccccccd8putttutLDMTRRRQPQt000000000000WWQQQQRRTOAADMCvvCCCvCppSpKCCKCCCCsliddedflk5a55allqljjlpijj54262jgjFAFFeeeccccccc8ccdhutttttODTTRRRQPPv000000000000RWQQQQRTWWDDDMKCCvvLLMpqllLCMCCCtoliddcccej5a556nidijjjigfdlh54562nBqjFBedeececccc8ccc4tttttuOMWTTRRQRP0000000000000QWTQQQRTWWODDDKvCCCvKOqtqtOCMKtolliddecccj5aa55hjfdddddfdddfl554563kdiBpdeeccccccc898cclttttCMTTTTTRRTR00000000000000XWQRRTWWXWDDMLvvCCCCOOjqpMMMqlllidddeccjbab55alfddddddededdgn555b55jlqgdeeccc9ccc888ccjttttDLKKNTTRRWW00000000000000XWRRRTWWXXMDJMCCCOCLOtpvtCuMqlljddddecjh5b656kjfddeedeeeddddjj555babjeddeeccc9cc8888c84ttttKOMTvTTTTXR00000000000000XXTRRTWWWXSHJOKCKKKOMMuvuuCDqojfdddecih5bb65blggfdddedeedddddjh656h5bjddeeecdcec8888888ttttKTOTOPTTWX0000000000000000XWRRTWWWTHJUOOLnvLKvvvvttCCqlifeddcfj6bb66bligggfddeecedfgggglb55bh5bjeecccgdc8ce87888ptttMOLOORTTXX0000000000000000XXRTTWWXHJUJSOsKvLLKCvvvuvupjgfddccjbbh66bhjggggggdcccdgggggggnb65bh5hiecccgfcccc88888luttOMvtvTWWXW0000000000000000WXWTWWXHJUJHOLKTnOOMvvvvvvuplgdddcjbbh666blgggggiifc89giigggggjj666hb3hgc9cifccc88888cjDuDOKvvvttLX000000000000000000XXTWWHJUSHHPvTOsNMMvvvvvCuqojgfdjh6hb66bkigggggiii77eiiiggggggjh666hb3kecfj8ccc888888gDMuOCvvvvvqq000000000000000000XXWTHHJSHHHKPMLNKKMCvvvvuuqooigjhbhb666hjggggggiiif4giiggggfdddlb666kh6kgilccccc88888etDDOCvvvCvvCj00000000000000000WXWHHJSSHHUKOOOKvKLCvvvvtuqoqjikbhbhb6blggggggggiii2iiiggggfddfgnb3hbbh6kjpce8cc88888epDOOCCvCCCCKj000000000000000000XHJHUSUHHNWMOOvLLMCCvvCqtqoqjnhmk66hbkjgggffgggiijeiiggggdddddcjmh55hkkhjpge8ccc88889lDSOKCCCCCCvA000000000000000000HUHHSXUHMvNLLLNvMOKCCvCptqoslhnhhm66hofgdfdffgggiiliiggggffddcdjn55kkb6hhpieccc888788gDSOMCCCCCCvHr0000000000000000xHSGUXXUMLvKLLNKsOOKKCCtqtsssnkh66bk63hjffffd7fgggiliggggd9cddcjh52hhkb56knjcc88888888etDMOCCCCCCvHFo000000000000000GJHHUXXMLLvKLvnnNOOKLCCtqtsnsnbh6355kb5hjdfdd7dgggijigggdd77d9jh4ah56k522bkoec88888888cpDSOKCCCCKCH0B00000000000000FF0HHJWNsLLKvsksPSOOLLCKqqqsnnhbh65355hb3bjgdddddggijiggfdfddcjb2bh442k4445hng8e8888888cluMOMCCCCLDH0wo0000000000000G0EHHJOsvLOvvsLOOOTOMLCCpptssn66hb55444hb26jgdfdddggjgggfdddgja4hh4444h4444hkj8888888888guDOMLCCKMDI00B000000000000EH0HGHHtKNLOKNOOLLMOSMLKtptuvsk66bh544444hh55hjddddggjiggdddjh52kh24444h4444bbpc8888888888quOMMKCKMJF00r000000000000GG0HHHMNLLNsLTMLLLLLSOLLqptuCmk656h4444444hk55hjdddfgjggfffjh5amkb44444h4444bbngc888888888ptOMMMKMOUG000F00000000000HF0HHHMLLvnnLOOOMOMLOOLMppqtvbh655bh4444444hmb5bjgdfgjggfijb5hkkk544444h4444abhlec8c888888juMMMMMMOJHr00G00000000000JH0HHMLNshknLLMOOLLLOOMKpqptsbh555ah4444444bhmh56jidgoggjj65hhhkb444444h44444b5pd888888888euDMMMMOOGIG00E00000000000JH0BMLPnbbnnvLLLLLLMTOOMqqptn6h5555ha4444445hhhk66hjiqjjh6bhabhh5444444h44444b2sfc888e8888eqDMMMMOOHHH00Gw0000000000JJwvNNh66nlmnLMLLLLOTOOMuqpth6h65555h4444455hbbbhb6hlDlb6hh555bh554444ba4444ab5nic888888888pDDMMMOMtBHw0GE00000000000HMNsb63hnnbhLMLLLOTTOSDDppth66b5555bb445555h5h5bhhbkkhbhb555bhha55444h44444b25njc88888888ejDuMMMOKqtBG0GG00000000000Dvm6333kmk36sLMLLTTTOODupptk66h65555h555556h5bb66hkkkkh6a666bkb655555h44445h55nlcc88888888euuDMMMOtlAB0IG0000000000osh6333bmn636nLOLOTTTOMDtqptmb6bb6566bh65666h66h6abhknhhbb66bhhbaa6a5bb55555h56nlcc88cc8888cqtuMMMOMqpFBHE0000000001hb36333hkh336bKMOTTTTODppqptnh66h66666bb66b6hh6bhbbbbhbbbbbbhkbbbaa66haaaa5bb6hsldcc88c8888cotuMMMMVuppxH000000000bbhnkh333hk53336sOOSTTOOuppqpqskb6bb66bb6hbbbbbkbbhbbbbbkbbbbhhhbbbbbbhbbaaa6h6bkspgcc8888888cjutDMMMSUtlBw000000003bbhkkkk63hh33333nOOTTTMMtpppqqvmkbbhbbbbbbhbbbbkbbbkbbbhhhbbbkkbbbbbbhhbbbbbbbbhmCtjdc888c8c8cdtuDMMMOUDqlFw000000hkh6hkkknm6hmh3363hLOTTOLMtpppqqDnmkbbhbbbbbbhhbbkhbbbkbbhhhhbmnbbbbbbbkbbbbbbhbhmnDDjdc8c8c8e8ccpuDDMMOSJulrzr00000on636kkmnnnkmmmb366vTSTLLOqpppqtusmmmhhhbbbbbhkhhhnbbbkkhmmkmnnhbbbbbhkhhbbbbhbhmmvDDofc9e8ccecc9juDuMMMMUUtpGxr0000Hsk33kknkmkkhbnnmb3nTTOKLOqppppuuMsmmmmkkhbbbbhhmhnkkmknnmmmmskkhhhhhmbbbbbbkhkmmsSDDticccccc8ccc8uuuCMOvSJDptFwr000BnnnbknmnhbbbhkhnknnTXLCLMpppppuDMSnmmmmmnmmkkkmkmnnmnmmsssnnmmmmmmnkhhkkkknkmmksVSDDDjdc98ccc88cepuDtMOtvDCulHFr000nkkkkkkh33333bkbkknnPTCKLLppqpquDMVSsmmmmnnmmmmmmnmnssstuKusnnnmmnnkmmmmmmnkmmmsVVVDDDpdcccecc88cehuDtCMMpDtDuGwFr003333hb33333333hbhb6mKOCCMCpppqquDOVVOsnmmmnnmmmkknlsqtuCKKvCuvsnnmmmmmmmnnmmmnsKVVVDDDtgdccccccccc4sDtuMOttttDH0wwo0h33hkkmnhb33335h6hbhsLCCMupppqquDSSVVKCssnnnnnnjpquDDvsstttnnssssnnmmmnnmmnssnnOVVVMDDDjeeeeeecccccmDttKOLttqDJw0Fr0mhbkmnnolllh333h56h6nKCKOtpppppDOSSVVNntDuuqtppuutssvsnnnsnnnnnnnnnnnsnssssnnnsVVVVODDDpdeeeeceeccc4tttuONvttHJH00wrkmh6mnpoljlllb3h6666hvCKOtppppqDSSSVVVsnsuDDDuDuttquvnnnnnspnnsnnmmmmmmnnnnnmnKVVVVSDDDtgccccccecceckuttLNKttHHH00wwmnnknnjgffdgjlhbb666bvCKMtpppptDSOSVVVKnnsCuuuttpuutssnnnnpnnpskmmmmmmnnnnnnmnSVVVVVDDDDjecccecccecd2tttCOLCtHHJr00Bnkkmneddddeccjojh666bsCMutppppuMOOOVVVSsnnsuuuuqutCuuqlkjlllpqnhbbhhhkmmmnnmnsVVVVVVMDDDoddcccccedcc8hutuMLLvsHJw00Hkkkn4eedddedecjln6666nCMttpppqDSMMMVVVVsnnnssstuututDtqppquttpnbbbbbbkhbnmmnnLVVVVVVMDDDtiddeeedeeccd4suuDNNvjDHE00Hhkn6eeecddeeecilnmh66hKCqtpppuMMMMMVVVVLsnnnnmnsutstOKtqpstpljnbbbbbkhbknbhksVVVVVVVSDDDDjdddddecfiiiijtuuLLLjsHx00H",open:[[42, 31, 44], [43, 31, 41], [44, 31, 56], [45, 31, 54], [46, 31, 59], [47, 31, 56], [48, 31, 56], [49, 31, 56], [50, 31, 46], [64, 31, 46], [65, 31, 56], [66, 31, 56], [67, 31, 59], [68, 31, 59], [69, 31, 56], [70, 31, 56], [71, 31, 44], [72, 31, 41], [73, 31, 42], [42, 32, 43], [44, 32, 38], [49, 32, 42], [50, 32, 44], [63, 32, 47], [65, 32, 47], [70, 32, 55], [72, 32, 41], [75, 32, 41], [42, 33, 42], [43, 33, 41], [47, 33, 25], [50, 33, 25], [51, 33, 2], [53, 33, 26], [62, 33, 9], [64, 33, 20], [65, 33, 24], [66, 33, 20], [68, 33, 2], [71, 33, 41], [72, 33, 43], [75, 33, 43], [43, 34, 41], [44, 34, 31], [47, 34, 25], [51, 34, 15], [62, 34, 15], [63, 34, 18], [66, 34, 25], [71, 34, 43], [74, 34, 41], [75, 34, 44], [43, 35, 35], [44, 35, 41], [51, 35, 15], [52, 35, 26], [69, 35, 26], [70, 35, 43], [71, 35, 43], [74, 35, 43], [75, 35, 43], [43, 36, 25], [44, 36, 41], [45, 36, 25], [51, 36, 25], [54, 36, 26], [69, 36, 41], [70, 36, 43], [71, 36, 41], [73, 36, 41], [74, 36, 44], [75, 36, 42], [44, 37, 25], [54, 37, 15], [70, 37, 42], [73, 37, 43], [74, 37, 43], [75, 37, 41]],closed:[[41, 34], [42, 35], [43, 35], [44, 36], [45, 36], [46, 36], [47, 36], [48, 36], [49, 36], [50, 36], [51, 35], [52, 35], [53, 34], [40, 35], [54, 35], [63, 34], [64, 35], [65, 35], [66, 36], [67, 36], [68, 36], [69, 36], [70, 36], [71, 36], [72, 36], [73, 36], [74, 36], [75, 35], [76, 35], [62, 36], [77, 36]],lash:60};
-    function buildPoints(){
-      var ALPH='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-';
-      var base=[], gx, gy, v;
-      for(gy=0; gy<PORTRAIT.h; gy++) for(gx=0; gx<PORTRAIT.w; gx++){
-        v=ALPH.indexOf(PORTRAIT.data.charAt(gy*PORTRAIT.w+gx));
-        if(v>0) base.push({x:gx*4+2+(Math.random()-.5)*2, y:gy*4+2+(Math.random()-.5)*2, c:PORTRAIT.pal[v-1]});
-      }
-      var open=PORTRAIT.open.map(function(p){ return {x:p[0]*4+2, y:p[1]*4+2, c:PORTRAIT.pal[p[2]]}; });
-      var closed=PORTRAIT.closed.map(function(p){ return {x:p[0]*4+2, y:p[1]*4+2, c:PORTRAIT.pal[PORTRAIT.lash]}; });
-      return {base:base, closed:closed, open:open};
-    }
-    /* === PORTRAIT DATA END === */
-    var pts=buildPoints();
-    var basePts=pts.base, closedPts=pts.closed, openPts=pts.open;
-    /* ---------- 粒子 ---------- */
-    var CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789{}[]()<>/=+*#;:.,!?$%&@^~_-|美滋滋';
-    function pickChar(){ return CHARS[Math.floor(Math.random()*CHARS.length)]; }
-    var RAIN_CHARS='01';
-    function pickRain(){ return RAIN_CHARS[Math.floor(Math.random()*RAIN_CHARS.length)]; }
-    var S=1, OX=0, OY=0;
-    var particles=[], eyeParts=[];
-    function layout(){ var dw=Math.min(CW*.96,760,CH*.85); S=dw/PW; OX=(CW-dw)/2; OY=CH*.40-(PH*S)/2;
-      particles.forEach(function(p){ var t=toScreen({x:p.px,y:p.py}); p.tx=t[0]; p.ty=t[1]; });
-      eyeParts.forEach(function(p){ var a=toScreen({x:p.cpx,y:p.cpy}), b=toScreen({x:p.opx,y:p.opy});
-        p.cx=a[0]; p.cy=a[1]; p.ox=b[0]; p.oy=b[1]; });
-    }
-    layout();
-    function toScreen(p){ return [OX+p.x*S, OY+p.y*S]; }
-    resize();
-    var GOLDS=['#f6c97e','#ffe9b8','#f0bd76','#e8a34c'];
-    function mixHex(h1,h2,f){ var a=parseInt(h1.slice(1),16), c2=parseInt(h2.slice(1),16);
-      var r=Math.round((a>>16)+(((c2>>16)-(a>>16))*f)), g=Math.round(((a>>8)&255)+((((c2>>8)&255)-((a>>8)&255))*f)), bl=Math.round((a&255)+(((c2&255)-(a&255))*f));
-      return 'rgb('+r+','+g+','+bl+')'; }
-    particles=basePts.map(function(p){
-      var t=toScreen(p), sx=Math.random()<.5?-40:CW+40, sy=Math.random()*CH;
-      if(Math.random()<.4){ sx=Math.random()*CW; sy=Math.random()<.5?-40:CH+40; }
-      var d=Math.hypot(t[0]-CW/2,t[1]-CH*.4)/Math.max(CW,CH);
-      return {px:p.x,py:p.y,tx:t[0],ty:t[1],x:sx,y:sy,ttx:t[0],tty:t[1],c:p.c,
-        cols2:[p.c,mixHex(p.c,'#ffffff',.45),mixHex(p.c,'#ffffff',.75),'#ffffff'],
-        delay:.1+d*.7+Math.random()*.2, dur:.85,
-        d2:d*.45+Math.random()*.3, ph:Math.random()*6.283, ch:pickChar(), duty:Math.random()<.45, vx:0, vy:0, burst:false};
-    });
-    function sortEye(list,cx,cy){ return list.slice().sort(function(a,b){
-      return Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx); }); }
-    [[190,136],[281,136]].forEach(function(eye){
-      var cx=eye[0], cy=eye[1];
-      var C=sortEye(closedPts.filter(function(p){return Math.abs(p.x-cx)<45;}),cx,cy);
-      var O=sortEye(openPts.filter(function(p){return Math.abs(p.x-cx)<45;}),cx,cy);
-      var N=Math.max(C.length,O.length);
-      for(var i=0;i<N;i++){
-        var cp=C[Math.floor(i*C.length/N)], op=O[Math.floor(i*O.length/N)];
-        if(!cp||!op) continue;
-        var cs=toScreen(cp), os=toScreen(op);
-        eyeParts.push({cpx:cp.x,cpy:cp.y,opx:op.x,opy:op.y,cx:cs[0],cy:cs[1],ox:os[0],oy:os[1],
-          x:cs[0]+(Math.random()-.5)*30, y:cs[1]-30-Math.random()*60, ttx:os[0], tty:os[1], d2:Math.random()*.3,
-          c0:cp.c, c1:op.c, ch:pickChar(), extra:(i>=C.length), vx:0, vy:0, burst:false});
-      }
-    });
-    /* ---------- 代码雨 & 火花 ---------- */
-    var rainCols=[], rainCell=32;
-    function makeStreamChar(){ var r=Math.random();
-      return {ch:Math.random()<.5?'0':'1', b:r<.06?1.25:(.45+Math.random()*.55)}; }
-    function initRain(){ rainCols=[]; var n=Math.ceil(CW/rainCell), rows=Math.ceil(CH/rainCell)+2;
-      for(var i=0;i<n;i++){ var chars=[];
-        for(var r=0;r<rows;r++) chars.push(makeStreamChar());
-        rainCols.push({x:i*rainCell+rainCell/2, o:Math.random()*rainCell, v:.5+Math.random()*.5, chars:chars, rows:rows});
-      }
-    }
-    initRain();
-    window.addEventListener('resize',initRain);
-    var sparks=[], sparksDone=false, exitT=-1;
-    /* ---------- 时间轴 ---------- */
-    var T_OPEN=1.65, T_OPEN_END=2.25, T_TXT=2.95, T_SUB=4.35, T_EXIT=6.0;
-    /* ---------- 把「美滋滋」渲染到离屏画布采样成粒子起点 ---------- */
-    var textPts=null;
-    function assignTextTargets(){
-      if(!textPts) return;
-      function pick(){ var p=textPts[(Math.random()*textPts.length)|0];
-        return [p[0]+(Math.random()-.5)*2.6, p[1]+(Math.random()-.5)*2.6]; }
-      particles.forEach(function(p){ var s=pick(); p.ttx=s[0]; p.tty=s[1]; });
-      eyeParts.forEach(function(p){ var s=pick(); p.ttx=s[0]; p.tty=s[1]; });
-    }
-    function sampleText(){
-      try{
-        var fsB=300, mg=40;
-        var oc=document.createElement('canvas');
-        var g0=oc.getContext('2d');
-        g0.font='900 '+fsB+'px "Noto Serif SC","Songti SC","STSong",serif';
-        var word='美滋滋', lsB=fsB*.3, ws=[], twB=0, i, w;
-        for(i=0;i<word.length;i++){ w=g0.measureText(word[i]).width; ws.push(w); twB+=w+(i?lsB:0); }
-        oc.width=Math.ceil(twB+mg*2); oc.height=Math.ceil(fsB*1.35);
-        var g=oc.getContext('2d');
-        g.font='900 '+fsB+'px "Noto Serif SC","Songti SC","STSong",serif';
-        g.textBaseline='middle'; g.fillStyle='#fff';
-        var x=mg, cyB=oc.height/2;
-        for(i=0;i<word.length;i++){ g.fillText(word[i], x, cyB); x+=ws[i]+lsB; }
-        var img=g.getImageData(0,0,oc.width,oc.height).data, ptsB=[];
-        for(var yy=2; yy<oc.height; yy+=9) for(var xx=2; xx<oc.width; xx+=9){
-          if(img[(yy*oc.width+xx)*4+3]>110) ptsB.push([xx,yy]);
-        }
-        if(ptsB.length>200){
-          var fsD=Math.min(150,Math.max(72,CW*.16)), scale=fsD/fsB;
-          var twD=twB*scale, x0=CW/2-twD/2+fsD*.15, y0=CH*.42;
-          textPts=ptsB.map(function(p){ return [x0+(p[0]-mg)*scale, y0+(p[1]-cyB)*scale]; });
-          assignTextTargets();
-        }
-      }catch(e){}
-    }
-    sampleText();
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ sampleText(); });
-    window.addEventListener('resize', function(){ sampleText(); });
-    var start=performance.now(), textShown=false, morphed=false, opened=false, subShown=false, exited=false, frame=0, resampled=false;
-    function easeOut(t){ return 1-Math.pow(1-t,3); }
-    function easeInOut(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
-    function clamp01(v){ return v<0?0:v>1?1:v; }
-    function startExit(){
-      if(exited) return; exited=true;
-      exitT=(performance.now()-start)/1000;
-      intro.classList.add('leaving');
-      intro.addEventListener('transitionend',function h(e){ if(e.propertyName==='opacity'){ intro.removeEventListener('transitionend',h); kill(); } });
-      particles.concat(eyeParts).forEach(function(p){
-        var px=p._x!==undefined?p._x:p.x, py=p._y!==undefined?p._y:p.y;
-        var dx=px-CW/2, dy=py-CH*.42, d=Math.hypot(dx,dy)||1, sp=380+Math.random()*760;
-        p.vx=dx/d*sp; p.vy=dy/d*sp-30; p.burst=true;
-      });
-      setTimeout(kill,550);
-    }
-    intro.addEventListener('pointerdown',startExit);
-    window.addEventListener('keydown',startExit);
-    setTimeout(startExit,(T_EXIT+1.2)*1000);
-    function tick(now){
-      if(!intro.parentNode) return;
-      var t=(now-start)/1000;
-      ctx.clearRect(0,0,CW,CH);
-      var rainA=t<2.6?.5:.3;
-      ctx.font='22px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      rainCols.forEach(function(c){
-        c.o+=c.v;
-        while(c.o>=rainCell){ c.o-=rainCell; c.chars.pop(); c.chars.unshift(makeStreamChar()); }
-        for(var r=0;r<c.rows;r++){
-          var yy=r*rainCell+c.o-rainCell+rainCell/2, sc=c.chars[r];
-          ctx.fillStyle=sc.b>1.1?'rgba(196,255,210,'+(rainA*sc.b*.8).toFixed(3)+')':'rgba(34,235,96,'+(rainA*sc.b*.62).toFixed(3)+')';
-          ctx.fillText(sc.ch, c.x, yy);
-        }
-      });
-      var openP=easeInOut(clamp01((t-T_OPEN)/(T_OPEN_END-T_OPEN)));
-      if(openP>0&&!sparksDone){ sparksDone=true;
-        [190,281].forEach(function(cx){ for(var i=0;i<13;i++){
-          sparks.push({x:OX+cx*S+(Math.random()-.5)*30, y:OY+136*S+(Math.random()-.5)*14,
-            vx:(Math.random()-.5)*110, vy:-30-Math.random()*90, life:1});
-        }});
-      }
-      if(t>=T_OPEN&&!opened){ opened=true; intro.classList.add('eyes-open'); }
-      if(t>=T_SUB&&!subShown){ subShown=true;
-        try{ var sb=intro.querySelector('.mz-sub'); sb.style.transitionDelay='.1s'; sb.style.opacity='1'; sb.style.transform='translateX(-50%) translateY(0)'; }catch(e){}
-      }
-      if(t>=T_TXT-.35&&!resampled){ resampled=true; sampleText(); }
-      if(t>=T_EXIT) startExit();
-      if(exited&&exitT>=0&&t-exitT>.55) kill();
-      var breathe=Math.sin(Math.max(0,t-2.3)*1.6)*2.4*clamp01((t-2.2)/.4);
-      var m2g=easeInOut(clamp01((t-T_TXT)/1.25));
-      frame++;
-      var exitFade=exitT>=0?clamp01(1-(t-exitT)/.55):1;
-      var fontSize=Math.max(7,S*7.6);
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      particles.forEach(function(p,i){
-        var ap=easeOut(clamp01((t-p.delay)/p.dur));
-        var gx=p.x+(p.tx-p.x)*ap, gy=p.y+(p.ty-p.y)*ap+breathe*ap*(1-m2g);
-        var m2=easeInOut(clamp01((t-T_TXT-p.d2)/1.25));
-        var x=gx+(p.ttx-gx)*m2+Math.sin(t*2.1+p.ph)*1.3*m2*(1-m2)*4,
-            y=gy+(p.tty-gy)*m2+Math.cos(t*1.7+p.ph)*1.0*m2*(1-m2)*4;
-        if(!p.duty){ x+=(x-CW/2)*.05*m2; y+=(y-CH*.42)*.05*m2; }
-        if(p.burst&&exitT>=0){ x+=p.vx*(t-exitT); y+=p.vy*(t-exitT); }
-        p._x=x; p._y=y; p._m2=m2; p._ap=ap;
-        if(m2>0&&((frame+i)%9)===0) p.ch=pickChar();
-      });
-      ctx.font='700 '+fontSize+'px ui-monospace,Menlo,Consolas,monospace';
-      particles.forEach(function(p){
-        if(p._m2>=0.9) return;
-        ctx.globalAlpha=(.25+.75*p._ap)*exitFade*(p.duty?1:(1-p._m2));
-        ctx.fillStyle=p._m2<=0?p.c:p.cols2[Math.min(3,(p._m2*4)|0)];
-        ctx.fillText(p.ch,p._x,p._y);
-      });
-      ctx.font='700 '+Math.max(3.5,Math.min(150,Math.max(72,CW*.16))*.045)+'px ui-monospace,Menlo,Consolas,monospace';
-      particles.forEach(function(p){
-        if(p._m2<0.9||!p.duty) return;
-        ctx.globalAlpha=(.25+.75*p._ap)*exitFade;
-        ctx.fillStyle='#ffffff';
-        ctx.fillText(p.ch,p._x,p._y);
-      });
-      eyeParts.forEach(function(p){
-        var lp=clamp01((t-.55)/.9), e=easeOut(lp);
-        var ax=p.x+(p.cx-p.x)*e, ay=p.y+(p.cy-p.y)*e;
-        var gx=ax+(p.ox-ax)*openP, gy=ay+(p.oy-ay)*openP+breathe*e*(1-m2g) - Math.sin(openP*Math.PI)*7*(1-m2g);
-        var m2=easeInOut(clamp01((t-T_TXT-p.d2)/1.25));
-        var x=gx+(p.ttx-gx)*m2, y=gy+(p.tty-gy)*m2;
-        if(p.burst&&exitT>=0){ x+=p.vx*(t-exitT); y+=p.vy*(t-exitT); }
-        p._x=x; p._y=y;
-        ctx.globalAlpha=(p.extra?openP*e:e)*exitFade;
-        ctx.fillStyle=m2<=0?(openP>.5?p.c1:p.c0):(m2<.5?mixHex(p.c1,'#ffffff',.5):'#ffffff');
-        ctx.fillText(p.ch,x,y);
-      });
-      sparks=sparks.filter(function(sp){ return sp.life>0; });
-      sparks.forEach(function(sp){
-        sp.life-=.016; sp.x+=sp.vx*.016; sp.y+=sp.vy*.016; sp.vy+=60*.016;
-        ctx.globalAlpha=Math.max(sp.life,0)*.9;
-        ctx.fillStyle='#ffd9a0'; ctx.fillText('*',sp.x,sp.y);
-      });
-      ctx.globalAlpha=1;
-      requestAnimationFrame(tick);
-    }
-    resize();
-    window.addEventListener('resize',resize);
-    requestAnimationFrame(tick);
-  }catch(err){ kill(); }
-})();
-</script>
-<!-- ===== /开头动画 v19 ===== -->
-
-</body>
+  </body>
 </html>
